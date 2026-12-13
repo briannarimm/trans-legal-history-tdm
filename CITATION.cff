@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Trans legal history in the United States press"
+type: software
+authors:
+  - family-names: Imm
+    given-names: Brianna R.
+date-released: 2026-12-12
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - text and data mining
+  - transgender
+  - legal history
+  - ProQuest TDM Studio
+  - press coverage

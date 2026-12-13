@@ -1,0 +1,114 @@
+# ------------------------------------------------------------
+# Local-only project folders (never commit)
+# ------------------------------------------------------------
+
+# AI onboarding docs: local context for AI assistants
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+ai-onboarding/
+.claude/
+
+# Skill files and the research kit
+skill-onboarding/
+
+# Copyrighted journal articles (PDF copies for local reading)
+trans-legal-history-journal-articles/
+*.pdf
+
+# ------------------------------------------------------------
+# Data from ProQuest TDM Studio
+# The licence permits export of derived data only.
+# Keep all exports local until Bri approves a file for release.
+# ------------------------------------------------------------
+data/**
+!data/
+!data/README.md
+!data/*/
+!data/*/.gitkeep
+*_project_results.csv
+run-history/
+*_clean.csv
+*blind*.csv
+*key*.csv
+
+# ------------------------------------------------------------
+# Drafts not ready for release
+# ------------------------------------------------------------
+drafts/
+
+# ------------------------------------------------------------
+# macOS
+# ------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+Icon?
+
+# ------------------------------------------------------------
+# Windows and Linux
+# ------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+.directory
+
+# ------------------------------------------------------------
+# Editors
+# ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# ------------------------------------------------------------
+# Environment files and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ------------------------------------------------------------
+# Jupyter
+# ------------------------------------------------------------
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------
+# R and Quarto
+# ------------------------------------------------------------
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+
+# ------------------------------------------------------------
+# Logs and temporary files
+# ------------------------------------------------------------
+*.log
+*.tmp
+tmp/
