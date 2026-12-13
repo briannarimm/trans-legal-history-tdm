@@ -10,9 +10,7 @@ Each era uses different words for trans persons. Thus, the label is a variable i
 
 ## End product
 
-The end product is a blog post with charts and interactive elements: "Analyzing how the news talks about trans issues: An experiment using ProQuest TDM Studio", <https://blog.briannaimm.com/posts/trans-legal-history-press-data>. The repository holds the method, the code and the documentation for that post.
-
-The tone measure in the research question did not work: the model coded 95.2% of the relevant documents as neutral. The post reports this result as a failed measure.
+The end product is a blog post with charts and interactive elements: "Analyzing how the news talks about trans issues: An experiment using ProQuest TDM Studio", <https://blog.briannaimm.com/posts/trans-legal-history-press-data>.
 
 ## Scope
 
@@ -120,7 +118,7 @@ Two AI systems had a part in this project. The Research Assistant in TDM Studio 
 
 The log in [ai-disclosure/ai-use-log.md](ai-disclosure/ai-use-log.md) records each use.
 
-## Licence
+## License
 
 - Code: MIT License. See [LICENSE](LICENSE).
 - Text and documentation: CC BY 4.0. See [LICENSE-CC-BY-4.0.md](LICENSE-CC-BY-4.0.md).
