@@ -240,3 +240,30 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author supplied the result file.
 - **Output:** `r03_clean.csv` and `r03_report.md` (local only). Changes to `docs/run-log.csv` and `data/README.md`.
 - **Status:** No audit (see AI-021). All R03 numbers are machine coding data and are not human-reviewed.
+
+## AI-027
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5 and Claude Fable 5.2), Anthropic.
+- **Task:** Claude wrote a plan for the blog post from the answers of the author. Claude checked the 23 day-level dates in `docs/events.csv` against published pages and filled the column `date_checked`. No date changed.
+- **Human role:** The author answered the plan questions, approved the plan and approved the list of nine events for comparison.
+- **Output:** Changes to `docs/events.csv` and `docs/method.md`.
+- **Status:** Most source pages for the dates are secondary sources.
+
+## AI-028
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** Claude wrote analysis scripts for the blog post and ran them on the local derived data (R03 codes and label counts). The scripts calculate label shares, frame shares by decade, event windows of 180 days with 95% bootstrap intervals, and checks on the frame result. Claude made one chart and three interactive HTML pages from the results.
+- **Human role:** The author selected the scope of the analysis and the interactive elements.
+- **Output:** `drafts/blog-post/analysis/`, `drafts/blog-post/embeds/`, `drafts/blog-post/figures/` (local only, git-ignored).
+- **Status:** No audit (see AI-021). All numbers from GPT codes are machine coding data and are not human-reviewed.
+
+## AI-029
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** Claude wrote the first version of these parts of the blog post: the method text, the limits, the tables, the captions, the footnotes and the sentences that state each number. Claude wrote notes for the parts that the author drafts. Claude did not write the opening, the interpretation or the end.
+- **Human role:** The author decided which parts Claude drafts. The author drafts the opening, all interpretation and the end, and reviews all text.
+- **Output:** `drafts/blog-post/trans-legal-history-press-data.md`, `drafting-notes.md`, `publication-sheet.md`, `number-check.md` (local only, git-ignored).
+- **Status:** Draft. Some footnotes have a flag "not verified". The author must resolve each flag before publication.

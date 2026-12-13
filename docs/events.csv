@@ -1,26 +1,26 @@
 event_id,date,date_precision,event,type,relevance,date_checked
-E01,1952-12-01,day,Christine Jorgensen story in the national press,Press event,Start of mass coverage,
+E01,1952-12-01,day,Christine Jorgensen story in the national press,Press event,Start of mass coverage,2026-12-12
 E02,1966,year,Anonymous v. Weiner (N.Y. Sup. Ct.),Case,Birth certificate change refused,
-E03,1970-02-02,day,Corbett v. Corbett (England),Case,Sex fixed at birth for marriage; cited by United States courts,
+E03,1970-02-02,day,Corbett v. Corbett (England),Case,Sex fixed at birth for marriage; cited by United States courts,2026-12-12
 E04,1975,year,Minneapolis civil rights ordinance amendment,Ordinance,First city protection in the United States,
-E05,1976-03-22,day,M.T. v. J.T. (N.J. Super. Ct. App. Div.),Case,Marriage of a trans woman held valid,
-E06,1977-08-16,day,Richards v. USTA (N.Y. Sup. Ct.),Case,Sport; heavy press coverage,
-E07,1984-08-29,day,Ulane v. Eastern Airlines (7th Cir.),Case,Title VII held not to protect trans employees,
-E08,1989-05-01,day,Price Waterhouse v. Hopkins (U.S.),Case,Sex-stereotyping theory,
-E09,1993-04-02,day,Minnesota Human Rights Act amendment,Statute,First state protection,
-E10,1994-06-06,day,Farmer v. Brennan (U.S.),Case,Trans prisoner; Eighth Amendment,
-E11,1999-10-27,day,Littleton v. Prange (Tex. App.),Case,Marriage held invalid,
-E12,2002-03-15,day,In re Estate of Gardiner (Kan.),Case,Marriage held void; regional interest,
-E13,2004-08-05,day,Smith v. City of Salem (6th Cir.),Case,Title VII sex stereotyping applied to a trans employee,
-E14,2012-04-20,day,Macy v. Holder (EEOC),Agency decision,Title VII applied to gender identity,
-E15,2013-05-18,day,"DSM-5 adopts ""gender dysphoria""",Label event,"Replaces ""gender identity disorder""",
-E16,2016-03-23,day,North Carolina HB2,Statute,Bathroom bill,
-E17,2016-05-13,day,Title IX Dear Colleague letter,Guidance,Rescinded in 2017,
-E18,2017-07-26,day,Military service ban announcement,Executive action,National coverage peak,
-E19,2020-03-30,day,Idaho HB 500,Statute,First state sports ban,
-E20,2020-06-15,day,Bostock v. Clayton County (U.S.),Case,Title VII protects trans employees,
-E21,2021-04-06,day,Arkansas HB 1570,Statute,First state ban on gender-affirming care for minors,
-E22,2023-06-07,day,Missouri SB 49 and SB 39,Statute,Missouri care restrictions and sports ban,
-E23,2025-01-20,day,Executive Order 14168,Executive action,Federal definition of sex,
-E24,2025-06-18,day,United States v. Skrmetti (U.S.),Case,Tennessee care ban upheld,
-E25,2026-06-30,day,West Virginia v. B.P.J. and Little v. Hecox (U.S.),Case,State sports bans upheld,
+E05,1976-03-22,day,M.T. v. J.T. (N.J. Super. Ct. App. Div.),Case,Marriage of a trans woman held valid,2026-12-12
+E06,1977-08-16,day,Richards v. USTA (N.Y. Sup. Ct.),Case,Sport; heavy press coverage,2026-12-12
+E07,1984-08-29,day,Ulane v. Eastern Airlines (7th Cir.),Case,Title VII held not to protect trans employees,2026-12-12
+E08,1989-05-01,day,Price Waterhouse v. Hopkins (U.S.),Case,Sex-stereotyping theory,2026-12-12
+E09,1993-04-02,day,Minnesota Human Rights Act amendment,Statute,First state protection,2026-12-12
+E10,1994-06-06,day,Farmer v. Brennan (U.S.),Case,Trans prisoner; Eighth Amendment,2026-12-12
+E11,1999-10-27,day,Littleton v. Prange (Tex. App.),Case,Marriage held invalid,2026-12-12
+E12,2002-03-15,day,In re Estate of Gardiner (Kan.),Case,Marriage held void; regional interest,2026-12-12
+E13,2004-08-05,day,Smith v. City of Salem (6th Cir.),Case,Title VII sex stereotyping applied to a trans employee,2026-12-12
+E14,2012-04-20,day,Macy v. Holder (EEOC),Agency decision,Title VII applied to gender identity,2026-12-12
+E15,2013-05-18,day,"DSM-5 adopts ""gender dysphoria""",Label event,"Replaces ""gender identity disorder""",2026-12-12
+E16,2016-03-23,day,North Carolina HB2,Statute,Bathroom bill,2026-12-12
+E17,2016-05-13,day,Title IX Dear Colleague letter,Guidance,Rescinded in 2017,2026-12-12
+E18,2017-07-26,day,Military service ban announcement,Executive action,National coverage peak,2026-12-12
+E19,2020-03-30,day,Idaho HB 500,Statute,First state sports ban,2026-12-12
+E20,2020-06-15,day,Bostock v. Clayton County (U.S.),Case,Title VII protects trans employees,2026-12-12
+E21,2021-04-06,day,Arkansas HB 1570,Statute,First state ban on gender-affirming care for minors,2026-12-12
+E22,2023-06-07,day,Missouri SB 49 and SB 39,Statute,Missouri care restrictions and sports ban,2026-12-12
+E23,2025-01-20,day,Executive Order 14168,Executive action,Federal definition of sex,2026-12-12
+E24,2025-06-18,day,United States v. Skrmetti (U.S.),Case,Tennessee care ban upheld,2026-12-12
+E25,2026-06-30,day,West Virginia v. B.P.J. and Little v. Hecox (U.S.),Case,State sports bans upheld,2026-12-12

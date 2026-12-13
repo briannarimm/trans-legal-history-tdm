@@ -260,7 +260,7 @@ Each run gets a row in [run-log.csv](run-log.csv). The row gives the dataset, qu
 - GPT can read period vocabulary as hostility.
 - The core panel has five national newspapers and one Missouri newspaper.
 - Some legal events occur in the same year.
-- The day-level dates in [events.csv](events.csv) are not checked yet. The years are checked.
+- The day-level dates in [events.csv](events.csv) were checked against published pages on 2026-12-12 (23 dates, no change). Most of the pages are secondary sources. The two year-level events (1966, 1975) stay at year level.
 
 ## Change list
 
@@ -278,3 +278,4 @@ Each run gets a row in [run-log.csv](run-log.csv). The row gives the dataset, qu
 | 2026-12-12 | Run 3 started on legal-core-voices with prompt P3.1 (six fields). The tool showed "50,000 of 95394 docs". A limit of 50,000 documents for each run is possible but not confirmed. |
 | 2026-12-12 | Confirmed: the Research Assistant codes a maximum of 50,000 documents in one run (section 1.2). R03 codes 50,000 of 95,394 documents. |
 | 2026-12-12 | Label counts for legal-core-voices added (section 3.4). R03 result received and cleaned (run log). |
+| 2026-12-12 | Day-level dates in events.csv checked (column `date_checked`). Analysis for the blog post added in the local folder `drafts/blog-post/` (git-ignored): event windows of 180 days, 95% bootstrap intervals, frame by decade and by source group. |
