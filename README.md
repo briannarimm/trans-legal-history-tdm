@@ -1,7 +1,5 @@
 # Trans legal history in the United States press
 
-Status: complete for the blog post of December 2026. No more runs are planned at this time.
-
 This project studies how the United States press writes about trans persons, from the 1950s to the present. It uses text and data mining (TDM) in ProQuest TDM Studio.
 
 ## Research question
