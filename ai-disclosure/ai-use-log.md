@@ -330,3 +330,21 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author wrote the new text, asked for the copy edit and decides the final text. The author pastes the file into the blog editor.
 - **Output:** `drafts/blog-post/trans-legal-history-press-data-final-paste.md` (local only, git-ignored). No change to the scripts or the data. No article text is in a tracked file.
 - **Status:** Complete. Numbers from GPT codes are machine coding data and are not human-reviewed. The statement "Use of AI in this project" in the post does not name the drafting and editing help in AI-031, AI-033, AI-034 and this entry. The author decides that wording.
+
+## AI-037
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** On the request of the author, Claude put the new figure blocks of the blog into the final Markdown of the post (AI-036). Claude changed the label curve image to a line chart block, and added a line chart (core newspapers and queer press), a dot plot (civil-rights frame before and after each event), a stacked bar chart (stance by decade) and a row of four numbers. Each value comes from a table or a sentence of the post. Claude made five tables sortable and made one image and the three interactive elements wide. Claude changed the style of the three interactive pages and of `build_embeds.py` to the new look of the blog (white page, Libre Franklin). Claude wrote the captions, subtitles and notes of the new blocks from words of the post. No sentence of the post is changed.
+- **Human role:** The author gave the list of new blocks and the instruction not to change the text. The author reviews the blocks, publishes the pages and pastes the file into the blog editor.
+- **Output:** `drafts/blog-post/trans-legal-history-press-data-features-paste.md`, `drafts/blog-post/embeds-v2/` (local only, git-ignored), `scripts/blog-post/build_embeds.py` (style values only).
+- **Status:** For review by the author. Numbers from GPT codes are machine coding data and are not human-reviewed.
+
+## AI-038
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** On the request of the author, Claude made the two static figures of the post again in the new look of the blog (white page, Libre Franklin, blue for "transgender", pink for "transsexual", grey for the other labels). Claude changed `make_figure.py` and `make_wordcloud.py` for this. The data and the counts are the same. In the word cloud, the positions of the words changed with the font: "nonbinary" (2 documents, 1950 to 1979) is now shown, and "gender identity disorder" (32 documents, 1980 to 1999) is now too small to show.
+- **Human role:** The author asked for the new images and uploads them in place of the old files.
+- **Output:** `drafts/blog-post/figures-v2/label-curve-5yr.png`, `drafts/blog-post/figures-v2/label-wordcloud-eras.png` and its counts file (local only, git-ignored), `scripts/blog-post/make_figure.py`.
+- **Status:** For review by the author. The figures use string-match counts, not GPT codes.

@@ -17,11 +17,11 @@ HEAD = """<!doctype html>
 <title>%(title)s</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <style>
   :root {
-    --paper: #fffdf8; --fg: #15181d; --muted: #5d6670; --border: rgba(21, 24, 29, .10);
-    --blue: #365f86; --pink: #94475f; --focus: #4a5fc9; --track: rgba(21, 24, 29, .06);
+    --paper: #ffffff; --fg: #121212; --muted: #5a5a5a; --border: #dfdfdf;
+    --blue: #365f86; --pink: #94475f; --focus: #4a5fc9; --track: #efefef;
     --grey: #b9bec4;
   }
   * { box-sizing: border-box; }
@@ -30,19 +30,19 @@ HEAD = """<!doctype html>
     display: flex; flex-direction: column; gap: clamp(.2rem, 1.4vh, .8rem);
     padding: clamp(.4rem, 2.6vh, 1.5rem) clamp(.6rem, 3vw, 2rem);
     background: var(--paper); color: var(--fg); overflow: hidden;
-    font: 400 clamp(.68rem, 4.2vh, 1.05rem)/1.3 Lato, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 400 clamp(.68rem, 4.2vh, 1.05rem)/1.3 "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   h1 { margin: 0; font-size: 1.05em; font-weight: 700; line-height: 1.25; }
   .control { display: flex; align-items: center; gap: .5rem; flex-wrap: nowrap; }
   .control label { flex: none; color: var(--muted); font-size: .85em; }
   .control select, .control input { min-width: 0; min-height: 24px; font: inherit; font-size: .85em; color: var(--fg); }
-  .control select { flex: 1; background: var(--paper); border: 1px solid var(--border); border-radius: 6px; padding: 0 .3rem; }
+  .control select { flex: 1; background: var(--paper); border: 1px solid var(--border); border-radius: 2px; padding: 0 .3rem; }
   .control input[type=range] { flex: 1; accent-color: var(--blue); }
   .control output { flex: none; min-width: 3.6em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .summary { margin: 0; color: var(--fg); font-size: .85em; }
   .source { margin: 0; color: var(--muted); font-size: .68em; line-height: 1.25; }
   .a { color: var(--blue); font-weight: 700; } .b { color: var(--pink); font-weight: 700; }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   .cav { display: none; color: var(--muted); font-size: .68em; margin: 0; line-height: 1.1; }
   @media (max-height: 260px) { .source { display: none; } .tall { display: none !important; } .cav { display: block; } }
@@ -162,8 +162,8 @@ fdata = {"decades": [r["decade"] for r in fr], "n": [r["n"] for r in fr],
 frames_css = """
   .bars { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; margin: 0; padding: 0; list-style: none; }
   .bar { display: grid; grid-template-columns: 10.5em minmax(0, 1fr) 7.2em; align-items: center; gap: .5rem; font-size: .82em; line-height: 1.1; }
-  .track { height: clamp(.3rem, 3.2vh, 1rem); border-radius: 6px; background: var(--track); overflow: hidden; }
-  .fill { display: block; height: 100%; border-radius: 6px; background: var(--grey); transition: width .25s ease-out; }
+  .track { height: clamp(.3rem, 3.2vh, 1rem); border-radius: 2px; background: var(--track); overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: 2px; background: var(--grey); transition: width .25s ease-out; }
   .bar.civ .fill { background: var(--blue); } .bar.spe .fill { background: var(--pink); }
   .value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
   .value small { font-weight: 400; color: var(--muted); }
@@ -251,13 +251,13 @@ events_css = """
   .cols { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; margin: 0; padding: 0; list-style: none; }
   .row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 9.6em; align-items: center; gap: .5rem; font-size: .82em; line-height: 1.1; }
   .pair { display: flex; flex-direction: column; gap: 2px; }
-  .track { height: clamp(.22rem, 2.3vh, .7rem); border-radius: 6px; background: var(--track); overflow: hidden; }
-  .fill { display: block; height: 100%; border-radius: 6px; transition: width .25s ease-out; }
+  .track { height: clamp(.22rem, 2.3vh, .7rem); border-radius: 2px; background: var(--track); overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: 2px; transition: width .25s ease-out; }
   .fill.b { background: var(--grey); } .fill.a { background: var(--blue); }
   .value { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
   .value b { color: var(--blue); }
   .key { display: flex; gap: .9rem; font-size: .75em; color: var(--muted); margin: 0; }
-  .key i { display: inline-block; width: .9em; height: .55em; border-radius: 3px; margin-right: .3em; }
+  .key i { display: inline-block; width: .9em; height: .55em; border-radius: 2px; margin-right: .3em; }
   @media (max-height: 260px) { .key { display: none; } }
 """
 events_body = """  <h1>Before and after a legal event: does the frame move?</h1>
