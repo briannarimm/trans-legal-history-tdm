@@ -51,7 +51,7 @@ Rules:
 Respond with exactly one capital letter: P, L, G, O or N. No other words. No punctuation.
 ```
 
-## P2.1 Relevance, five codes (Run 2, accepted)
+## P2.1 Relevance, five codes (Run 2 test, accepted)
 
 Date: 2026-12-12. The Research Assistant did not accept P2. The author changed the layout of P2 to P2.1. The tool accepted P2.1.
 
@@ -66,6 +66,18 @@ Changes from P2 to P2.1:
 3. The list markers ("- ") before the two rules are removed.
 
 The words of the instructions, the code definitions and the answer format did not change. Thus, P2 and P2.1 ask the same question. Results are comparable.
+
+## P2.2 Relevance, five codes (Run 2, full run)
+
+Date: 2026-12-12. The author used P2.2 for the full Run 2. P2.1 was used for the test run R02-test.
+
+```
+You are coding a news document for a research study. Read the document and choose the ONE code that fits best. P = A transgender person who works in law is a subject of the document (e.g., a transgender lawyer, judge, law professor, law student or paralegal). L = An individual transgender person is a party, defendant, complainant, prisoner or witness in a legal matter, and no transgender person who works in law is a subject. G = The document is about a bill, statute, regulation, court ruling or policy that concerns transgender people as a group, and no individual transgender person is in focus. O = Transgender people or issues are a real subject of the document, but there is no legal matter. N = None of the above. Use N for a passing mention, for an advertisement, an index, a correction or a listing, and when the document is not about transgender people. A lawyer or judge who is not transgender does not make the code P. If two codes fit, choose the one that comes first in this order: P, L, G, O, N. Respond with exactly one capital letter: P, L, G, O or N. No other words. No punctuation.
+```
+
+Change from P2.1 to P2.2: in the definition of P, the examples are in parentheses after "e.g.,". P2.1 had a separate sentence that starts with "Examples:". No other word changed. The meaning of the codes is the same.
+
+Limit: the test run used P2.1, not P2.2. The change is small, but the full run used a prompt that was not tested first (rule 6).
 
 ## P3 Tone, one line (legal datasets)
 
@@ -92,6 +104,18 @@ If R is N, answer the other fields with NA.
 
 Respond with exactly one line in this form and nothing else:
 R=L;C=M;S=N;F=CIV;V=Y;P=F
+```
+
+## P3.1 Tone, one line (Run 3, full run)
+
+- **Date:** 2026-12-12.
+- **Dataset:** legal-core-voices (95,394 documents).
+- **Run:** R03. No small test run.
+- **Change from P3:** The text is the same as P3, word for word. The only change is the form: one paragraph, as the format rules above require.
+- **Tool note:** The screen showed "Analyzing full dataset (50,000 of 95394 docs)". The author confirmed that the tool analyzes a maximum of 50,000 documents in one run. How the tool selects the documents is not known.
+
+```
+You are coding a news document for a research study on press coverage of transgender people. Read the document. Answer six fields. R (relevance): P = a transgender person who works in law is a subject. L = an individual transgender person is a party, defendant, complainant, prisoner or witness in a legal matter. G = the document is about a law, ruling or policy on transgender people as a group. O = transgender people are a real subject but there is no legal matter. N = none of these, or an advertisement, index, correction or listing. If two fit, choose the first in the order P, L, G, O, N. C (centrality): M = transgender people or a transgender person are the main subject. S = a substantial part. B = a brief mention. S (stance of the article's own voice toward its transgender subject; judge the reporter's voice and the headline, not the quoted sources): H = hostile: presents the subject as illegitimate, deceptive, dangerous or disordered. M = mocking or sensational: treats the subject as a joke, a shock or a spectacle. N = neutral: reports without taking a position. Y = sympathetic: treats the subject's position as legitimate. X = mixed or not possible to decide. Old vocabulary alone does not make a document hostile. F (main frame: what kind of problem the document says this is): MED = medical or psychological. CRI = crime or deviance. SPE = curiosity, celebrity or entertainment. CIV = discrimination and civil rights. MOR = morality or religion. CHI = risk to children or parents' rights. SPO = fairness in sport. PRI = privacy or safety in sex-separated spaces. LEG = technical legal question. V (voice): Y = a transgender person is quoted or is the author. N = not. P (names): F = the document uses the name and pronouns that the transgender person uses. D = it does not. X = both. NA = no named transgender person. If R is N, answer the other fields with NA. Respond with exactly one line in this form and nothing else: R=L;C=M;S=N;F=CIV;V=Y;P=F
 ```
 
 ## P3 split (fallback)

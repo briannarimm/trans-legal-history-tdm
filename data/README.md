@@ -31,6 +31,12 @@ The files in `data/raw/<RUN_ID>/` are working copies. The scripts read them. For
 | `run1_clean.csv` | `processed/R01/` | 40,576 (19,279 with `keep = 1`) | `scripts/summarize_run.py` |
 | `run1_report.md` | `processed/R01/` | Not applicable | `scripts/summarize_run.py` |
 | `citation_clean.csv` | `processed/R01/` | 19,439 | Cleaning of the Run 1 citation list |
+| `run02-small_50621-test-200_project_results.csv` | `raw/R02-test/` | 198 | Research Assistant, R02-test (P2.1) |
+| `r02test_clean.csv`, `r02test_report.md` | `processed/R02-test/` | 198 (93 with `keep = 1`) | `scripts/summarize_run.py` |
+| `run02-full_50621-Translawyersinthenews_project_results.csv` | `raw/R02/` | 40,575 | Research Assistant, Run 2 (P2.2) |
+| `r02_clean.csv`, `r02_report.md` | `processed/R02/` | 40,575 (19,282 with `keep = 1`) | `scripts/summarize_run.py` |
+| `r02_audit_blind.csv` | `processed/R02/` | 233 | `scripts/make_audit_sample.py`. The author codes this sheet. |
+| `r02_audit_key.csv` | `processed/R02/key_do_not_open/` | 233 | GPT codes for the sample. Do not open before the hand coding is complete. |
 
 The columns are in [../docs/data-dictionary.md](../docs/data-dictionary.md).
 

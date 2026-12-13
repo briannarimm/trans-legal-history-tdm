@@ -78,3 +78,147 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author changed P2 to P2.1 so that the Research Assistant accepts it. The author supplied the manual screenshots.
 - **Output:** Changes to `docs/prompts.md`, `docs/run-log.csv` and `docs/method.md`.
 - **Status:** Draft. Waiting for review by the author.
+
+## AI-009
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude read 32 screenshots of the ProQuest TDM Studio publication-title picker. Claude recorded each title, ProQuest ID, date range, source type, subject and full-text status. Claude compared the list with the planned sources and identified coverage gaps.
+- **Human role:** The author searched the picker and made the screenshots. The author reported that Missouri Lawyers Media is not in the picker.
+- **Output:** `docs/sources.md` and `docs/publication-sources.csv` (106 ProQuest titles for 28 planned titles).
+- **Status:** Draft. The author must check the values against the picker, because Claude read them from images.
+
+## AI-010
+
+- **Date:** 2026-12-12
+- **Tool:** Research Assistant, ProQuest TDM Studio (gpt-4o-mini, temperature 0.1, top-p 1).
+- **Task:** Run R02-test. The tool coded each document in the dataset "test-200" with prompt P2.1 (five relevance codes).
+- **Human role:** The author made the dataset, changed the prompt so that the tool accepts it, and started the run.
+- **Output:** One result file with 198 coded rows.
+- **Status:** Not validated. The codes are unvalidated run output.
+
+## AI-011
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude cleaned the R02-test result file with `scripts/summarize_run.py`. Claude recorded prompt P2.2, which the author used for the full Run 2, and updated the run log.
+- **Human role:** The author supplied the result file and the prompt text.
+- **Output:** A clean file and a report (local only). Of 198 rows, 93 rows remain after cleaning. Changes to `docs/prompts.md` and `docs/run-log.csv`.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-012
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude recorded a query test of the LABELS query in `docs/method.md`, from a screenshot of the dataset builder.
+- **Human role:** The author ran the search and selected the sources.
+- **Output:** A new section 3.1 in `docs/method.md`.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-013
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude recorded a filter test of the LEGAL filter in `docs/method.md` section 3.1, from a screenshot of the dataset builder.
+- **Human role:** The author ran the search and selected the sources.
+- **Output:** A new row in the query-test table.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-014
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude recorded a query test of the LABELS query without "GLBT" and "LGBT" in `docs/method.md` section 3.1, and calculated the difference from the full LABELS query.
+- **Human role:** The author ran the search.
+- **Output:** A new row in the query-test table.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-015
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude recorded two query tests of LABELS AND LEGAL (with and without "GLBT" and "LGBT") in `docs/method.md` section 3.1, and calculated the difference.
+- **Human role:** The author ran the searches.
+- **Output:** Two new rows in the query-test table.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-016
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude wrote the LABELS AND LEGAL query with "gender critical". Claude recorded the decision to use one dataset, `legal-core`, and its effects on the method, in `docs/method.md`, `docs/run-log.csv` and `README.md`.
+- **Human role:** The author decided the scope change, made the dataset and started the export.
+- **Output:** Section 3.1 of `docs/method.md`, a new run-log row (R03), a new limit in `README.md`.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-017
+
+- **Date:** 2026-12-12
+- **Tool:** Research Assistant, ProQuest TDM Studio (gpt-4o-mini, temperature 0.1, top-p 1).
+- **Task:** Run 2. The tool coded each document in the dataset "Trans lawyers in the news" with prompt P2.2 (five relevance codes).
+- **Human role:** The author wrote the prompt and started the run.
+- **Output:** One result file with 40,575 coded rows.
+- **Status:** Not validated. The codes are unvalidated run output.
+
+## AI-018
+
+- **Date:** 2026-12-12
+- **Tool:** An AI assistant. The author must add the tool name.
+- **Task:** The assistant checked rows 1 to 114 of the R02-test result against the ProQuest pages. It suggested a code for each row and listed error patterns and open questions.
+- **Human role:** The author asked for the review. The author makes the final call on each code.
+- **Output:** `docs/reviews/r02-test-review.md`.
+- **Status:** The suggested codes are not hand codes and are not validated.
+
+## AI-019
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude cleaned the Run 2 result file with `scripts/summarize_run.py` and drew a blind audit sample with `scripts/make_audit_sample.py`. Claude added the R02-test review to `docs/reviews/` and its open questions to `docs/codebook.md`. Claude updated the run log.
+- **Human role:** The author supplied the result file and the review.
+- **Output:** A clean file, a report and an audit sample of 233 rows (local only). Changes to `docs/codebook.md`, `docs/run-log.csv` and `data/README.md`.
+- **Status:** Draft. Waiting for review by the author. Run 2 codes are not validated until the author hand-codes the sample.
+
+## AI-020
+
+- **Date:** 2026-12-12
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Correction to AI-018. The AI assistant in AI-018 is Claude (Anthropic). The author confirmed the suggested codes in the review.
+- **Human role:** The author gave the tool name and confirmed the coding.
+- **Output:** This entry and a changed note at the top of `docs/reviews/r02-test-review.md`.
+- **Status:** The review codes are confirmed by the author, but they are not a blind validation sample, because the GPT codes were visible during the review.
+
+## AI-021
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude recorded the author's decision not to audit the GPT codes for the blog article. Claude changed `docs/method.md`, `README.md` and `docs/run-log.csv`. Claude changed `notebooks/label_count_notebook.py` to agree with the version of the author in the Workbench.
+- **Human role:** The author made the decision and gave the notebook changes.
+- **Output:** Section 6.1 in `docs/method.md`, a new limit in `README.md`, a note on R02 in `docs/run-log.csv` and a changed notebook.
+- **Status:** The GPT codes of all runs are machine coding data and are not human-reviewed. This entry replaces the "waiting for hand coding" status in AI-017 and AI-019.
+
+## AI-022
+
+- **Date:** 2026-12-12
+- **Tool:** ProQuest TDM Studio Research Assistant (OpenAI GPT model).
+- **Task:** The tool coded the documents of the dataset legal-core-voices (95,394 documents) with prompt P3.1. P3.1 has six fields: relevance, centrality, stance, frame, voice and names. The screen showed "50,000 of 95394 docs". Thus, the tool can possibly code only 50,000 documents. This is not confirmed.
+- **Human role:** The author started the run. Claude (Anthropic) wrote the P3 text before this run. The author put it into one paragraph.
+- **Output:** Run R03. The result file is not available yet.
+- **Status:** No small test run. No audit (see AI-021). The codes are machine coding data and are not human-reviewed.
+
+## AI-023
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude copied prompt P3.1 from a screenshot into `docs/prompts.md` and compared it with P3. Claude added R03 to `docs/run-log.csv` and a line to the change list in `docs/method.md`.
+- **Human role:** The author supplied the screenshot.
+- **Output:** Changes to `docs/prompts.md`, `docs/run-log.csv` and `docs/method.md`.
+- **Status:** Draft. Waiting for review by the author.
+
+## AI-024
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Correction to AI-022. The limit of 50,000 documents is confirmed. The Research Assistant codes a maximum of 50,000 documents of a dataset in one run. R03 codes 50,000 of 95,394 documents. How the tool selects the documents is not known. Claude recorded this in `docs/method.md` (section 1.2), `docs/prompts.md` and `docs/run-log.csv`.
+- **Human role:** The author confirmed the limit.
+- **Output:** Changes to the three files above.
+- **Status:** Draft. Waiting for review by the author.

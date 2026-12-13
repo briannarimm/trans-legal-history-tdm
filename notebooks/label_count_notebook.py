@@ -1,38 +1,46 @@
 # Label counts for one TDM Studio dataset.
 # Type these cells into a new notebook in the Workbench, one cell at a time.
 # The code reads article text to test for labels. It never prints or saves text.
+# Changed 2026-12-13 to agree with the Workbench version: Python standard library
+# (xml.etree, html, re) in place of bs4 and lxml, because the Workbench is offline.
 
 # %% Cell 1 - setup
+import csv
+import html
 import os
 import re
-from collections import Counter
+import xml.etree.ElementTree as ET
 
-import pandas as pd
-from bs4 import BeautifulSoup
-from lxml import etree
+import pandas as pd   # used only in Cell 7 to aggregate
 
-DATASET = "labels-core"   # the dataset name, exactly as the dashboard shows it
-CORPUS = "/home/ec2-user/SageMaker/data/" + DATASET + "/"   # confirm in the manual notebook
+DATASET = "legal-core-voices"   # the dataset folder name in data/
+CORPUS = "/home/ec2-user/SageMaker/data/" + DATASET + "/"
+HITS = "/home/ec2-user/SageMaker/legal_core_hits.csv"   # one row per document; stays in the Workbench
 
 files = sorted(f for f in os.listdir(CORPUS) if f.endswith(".xml"))
 print(len(files), "documents")
 
 # %% Cell 2 - look at the structure of one document (metadata values only)
-root = etree.parse(CORPUS + files[0]).getroot()
+root = ET.parse(CORPUS + files[0]).getroot()
 for el in root.iter():
     val = (el.text or "").strip()
     if val:
         shown = val if len(val) <= 80 else "[" + str(len(val)) + " characters]"
         print(el.tag, "=", shown)
 
-# %% Cell 3 - tag names. Correct these from what Cell 2 printed.
+# %% Cell 3 - tag names (from the Workbench dataset) and the document reader
 TAGS = {
-    "goid": "GOID",           # the ProQuest document ID
-    "date": "NumericDate",    # YYYY-MM-DD
-    "pub": "PubFrosting/Title",   # publication title; replace if Cell 2 shows another tag
-    "doctype": "ObjectTypes/mstar",   # document type; replace if Cell 2 shows another tag
+    "goid": "GOID",                     # the ProQuest document ID
+    "date": "NumericDate",              # YYYY-MM-DD
+    "pub": "SortTitle",                 # publication title
+    "pub_id": "MpubId",                 # publication ID
+    "province": "Province",             # state or province of the publisher
+    "country": "Country",               # country of the publisher
+    "source_type": "SourceRollupType",  # source type, for example Newspapers
+    "doctype": "mstar",                 # document type
 }
-TEXT_TAGS = ["HiddenText", "Text", "FullText"]   # the long field(s) from Cell 2
+TEXT_TAGS = ["Text", "AbsText"]   # full text first; the abstract if there is no full text
+TAG_RE = re.compile(r"<[^>]+>")
 
 
 def first(root, tag):
@@ -41,13 +49,15 @@ def first(root, tag):
 
 
 def read_doc(path):
-    root = etree.parse(path).getroot()
+    root = ET.parse(path).getroot()
     raw = ""
     for tag in TEXT_TAGS:
-        raw = first(root, tag) or ""
-        if raw:
-            break
-    text = BeautifulSoup(raw, "html.parser").get_text(" ")
+        el = root.find(".//" + tag)
+        if el is not None:
+            raw = "".join(el.itertext())
+            if raw.strip():
+                break
+    text = TAG_RE.sub(" ", html.unescape(raw))   # the text is escaped HTML
     text = re.sub(r"\s+", " ", text)
     meta = {name: first(root, tag) for name, tag in TAGS.items()}
     return meta, text
@@ -88,18 +98,25 @@ NOT_IN_DENOMINATOR = ["umbrella", "jorgensen"]
 CORE = [name for name in LABELS if name not in NOT_IN_DENOMINATOR]
 
 # %% Cell 5 - test every document for every label (text is not kept)
-rows = []
-for i, name in enumerate(files, 1):
-    meta, text = read_doc(CORPUS + name)
-    hits = {label: int(bool(rx.search(text))) for label, rx in PATTERNS.items()}
-    rows.append({**meta, "chars": len(text), **hits})
-    if i % 5000 == 0:
-        print(i, "of", len(files))
-
-df = pd.DataFrame(rows)
-print(df.shape)
+fields = list(TAGS) + ["chars"] + LABELS
+with open(HITS, "w", newline="") as out:
+    writer = csv.DictWriter(out, fieldnames=fields)
+    writer.writeheader()
+    for i, name in enumerate(files, 1):
+        try:
+            meta, text = read_doc(CORPUS + name)
+        except ET.ParseError:
+            print("parse error:", name)
+            continue
+        hits = {label: int(bool(rx.search(text))) for label, rx in PATTERNS.items()}
+        writer.writerow({**meta, "chars": len(text), **hits})
+        if i % 5000 == 0:
+            print(i, "of", len(files))
+print("saved", HITS)
 
 # %% Cell 6 - checks before counting
+df = pd.read_csv(HITS, dtype={"goid": str, "date": str, "pub_id": str})
+print(df.shape)
 print(df[list(TAGS)].isna().mean())           # a column near 1.0 means a wrong tag name
 print((df["chars"] == 0).mean(), "share of documents with no text")
 print(df[LABELS].sum().sort_values(ascending=False))
@@ -118,6 +135,7 @@ counts.to_csv(OUT, index=False)
 print(counts.shape, round(os.path.getsize(OUT) / 1e6, 3), "MB")
 
 # %% Cell 8 - export
-# The file holds counts only: no text, no titles, no document IDs.
+# Export only the counts file: no text, no titles, no document IDs.
+# Do not export legal_core_hits.csv. It has one row per document with document IDs.
 # Follow the export steps in "TDM Studio Manual.ipynb" (Getting Started folder).
 # Check the size against the export quota first.

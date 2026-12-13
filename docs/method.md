@@ -32,6 +32,7 @@ These facts come from use of TDM Studio in this project:
 Exports of Workbench files have a separate limit of 15 MB for each week. The TDM Studio manual gives this limit (see section 1.3).
 
 - A new Research Assistant run on a dataset needs deletion of the old run. The old result is then lost in TDM Studio. Thus, the author downloads the result file of each run before the next run.
+- The Research Assistant codes a maximum of 50,000 documents of a dataset in one run. The screen shows "Analyzing full dataset (50,000 of 95394 docs)" for legal-core-voices. The author confirmed this limit on 2026-12-12. How the tool selects the 50,000 documents is not known.
 
 ### 1.3 Workbench facts from the TDM Studio manual
 
@@ -72,7 +73,7 @@ Six newspapers with full text from before 1950 to the present:
 - Wall Street Journal
 - St. Louis Post-Dispatch
 
-Each newspaper has a historical file (scanned, with OCR) and a current file (text feed). In the years where the two files overlap, the project counts the current file. The project uses the overlap years of the historical file to estimate OCR loss.
+Each newspaper has a historical file (scanned, with OCR) and a current file (text feed). [sources.md](sources.md) lists every ProQuest title, ID and date range. The St. Louis Post-Dispatch has no title for 1923-1987 in the picker. In the years where the two files overlap, the project counts the current file. The project uses the overlap years of the historical file to estimate OCR loss.
 
 ### 2.2 Comparison voices
 
@@ -83,7 +84,7 @@ Each newspaper has a historical file (scanned, with OCR) and a current file (tex
 | Opinion and religious magazines | Commentary, National Review, New Republic, Christianity Today, Christian Century, Weekly Standard |
 | Missouri | Springfield News-Leader, St. Joseph News-Press, Missouri Lawyers Media, Columbia Daily Tribune |
 
-The runs are the record of which titles exist. If a run returns a title that the title list does not show, the project follows the run.
+Missouri Lawyers Media is not in the publication-title picker. The runs are the record of which titles exist. If a run returns a title that the title list does not show, the project follows the run.
 
 ## 3. Label map
 
@@ -118,7 +119,46 @@ The label map is the search query and the first variable. Many of the terms are 
 | | `sex_based_rights` | "sex-based rights" |
 | | `gender_critical` | "gender critical", "gender-critical" (added 2026-12-12) |
 
-### 3.1 Counting rules
+### 3.1 The dataset legal-core
+
+Decision of the author, 2026-12-12: the study uses one dataset, `legal-core`. It replaces the three planned datasets `labels-core`, `legal-core` (core panel only) and `legal-voices`.
+
+| Item | Value |
+| --- | --- |
+| Dataset name | legal-core |
+| Titles | All planned sources: core panel and comparison voices (see [sources.md](sources.md)) |
+| Query | LABELS AND LEGAL. LABELS includes "GLBT", "LGBT" and "gender critical". |
+| Date range | 1950-01-01 to 2026-12-12 |
+| Documents | 95,394 |
+| Status | Saved. Metadata export in progress (2026-12-12). |
+
+Query text:
+
+```
+("sex change" OR "changed sex" OR "sex conversion" OR "female impersonator" OR "male impersonator" OR transvestite* OR "Christine Jorgensen" OR transsexual* OR "sex reassignment" OR "gender dysphoria" OR "gender identity disorder" OR transgender* OR "gender identity" OR "gender expression" OR GLBT OR LGBT OR "trans woman" OR "trans man" OR "trans women" OR "trans men" OR cisgender OR nonbinary OR "non-binary" OR "gender nonconforming" OR "bathroom bill" OR "preferred pronouns" OR "gender-affirming care" OR "biological sex" OR "biological male" OR "gender ideology" OR detransition* OR "sex-based rights" OR "gender critical") AND (court OR judge OR lawsuit OR ruling OR statute OR bill OR ordinance OR legislature OR "birth certificate" OR "name change" OR marriage OR discrimination OR "Title VII" OR "Title IX" OR "equal protection")
+```
+
+ProQuest reads a hyphen as a space. Thus, "gender critical" also finds "gender-critical".
+
+Effects of this decision:
+
+- The label curve measures labels in legal coverage only. It does not measure all coverage that uses a label. For comparison, the LABELS query alone found 168,177 documents for the same sources and dates (section 3.2).
+- The analysis separates the core panel and the comparison voices by publication title.
+- One metadata export of this dataset counts about 95,394 rows, or about 9.5% of the weekly limit of 1,000,000 rows.
+
+### 3.2 Query tests
+
+A query test is a search in the dataset builder. It does not make a dataset. The result count helps to plan the dataset size.
+
+| Date | Query | Sources | Date range | Documents | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-12 | LABELS (all labels before 2026-12-12) | All planned sources selected | 1950-01-01 to 2026-12-12 | 168,177 | The builder shows "Max 2 mln documents" for one dataset. The header of the screen reads "You are searching all databases". The query does not include "gender critical" or "gender-critical". |
+| 2026-12-12 | LEGAL filter only (filter test) | All planned sources selected | 1950-01-01 to 2026-12-12 | 18,862,665 | More than the 2 million maximum for one dataset. The filter alone cannot make a dataset. The plan uses LABELS AND LEGAL for datasets B and C. The header of the screen reads "You are searching all databases". |
+| 2026-12-12 | LABELS without "GLBT" and "LGBT" (test) | All planned sources selected | 1950-01-01 to 2026-12-12 | 144,722 | 23,455 fewer documents than the full LABELS query (13.9%). These documents match only the umbrella terms. The label map does not change. |
+| 2026-12-12 | LABELS AND LEGAL (test) | All planned sources selected | 1950-01-01 to 2026-12-12 | 95,387 | The planned query for datasets B and C. Does not include "gender critical" or "gender-critical". |
+| 2026-12-12 | LABELS without "GLBT" and "LGBT", AND LEGAL (test) | All planned sources selected | 1950-01-01 to 2026-12-12 | 83,702 | 11,685 fewer documents than LABELS AND LEGAL (12.3%). Does not include "gender critical" or "gender-critical". The label map does not change. |
+
+### 3.3 Counting rules
 
 - A document counts one time for a label. The number of occurrences in the document is not important.
 - A document can count for more than one label.
@@ -179,6 +219,14 @@ kappa = (p_o - p_e) / (1 - p_e)
 - `p_o`: observed agreement.
 - `p_e`: agreement expected by chance.
 
+### 6.1 Decision for the blog article (13 December 2026)
+
+The author decided not to audit or validate the GPT codes for the blog article. The project is not for a research journal at this time. Thus:
+
+- No hand coding occurs. The R02 audit sheet is not used.
+- Each number that comes from GPT codes has this caveat: "Machine coding data. Not human-reviewed."
+- The validation steps above apply again if the author prepares the work for a research journal.
+
 ## 7. Run log
 
 Each run gets a row in [run-log.csv](run-log.csv). The row gives the dataset, query, date range, document count, tool, prompt version, prompt text, GPT settings, result file and row counts. Prompts have version numbers. Each run has its own data folder, named by its run ID (for example `data/raw/R01/`). Result files are not overwritten or moved between run folders.
@@ -197,7 +245,13 @@ Each run gets a row in [run-log.csv](run-log.csv). The row gives the dataset, qu
 | Date | Change |
 | --- | --- |
 | 2026-12-12 | First version. |
-| 2026-12-12 | Label `gender_critical` added to the label map. Datasets made before this date do not include it. |
+| 2026-12-12 | Label `gender_critical` added to the label map. Datasets made before this date do not include it. The dataset legal-core includes it. |
 | 2026-12-12 | GPT settings, export limits and prompt guidance added (sections 1.1 to 1.3). |
 | 2026-12-12 | Rule added: one data folder for each run. A new Research Assistant run deletes the old result in TDM Studio. |
 | 2026-12-12 | Workbench facts from the TDM Studio manual added (section 1.3). Prompt P2.1 replaces P2 (see prompts.md). |
+| 2026-12-12 | Publication sources logged in sources.md and publication-sources.csv. |
+| 2026-12-12 | Query tests logged (section 3.2). |
+| 2026-12-12 | Scope change: one dataset, legal-core (LABELS AND LEGAL, all planned sources), replaces three planned datasets. "gender critical" added to the query (section 3.1). |
+| 2026-12-13 | Decision: no audit or validation of GPT codes for the blog article. Each GPT-code number has the caveat "Machine coding data. Not human-reviewed." (section 6.1). The label-count notebook uses the Python standard library and the tags of the Workbench dataset. |
+| 2026-12-12 | Run 3 started on legal-core-voices with prompt P3.1 (six fields). The tool showed "50,000 of 95394 docs". A limit of 50,000 documents for each run is possible but not confirmed. |
+| 2026-12-12 | Confirmed: the Research Assistant codes a maximum of 50,000 documents in one run (section 1.2). R03 codes 50,000 of 95,394 documents. |

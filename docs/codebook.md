@@ -104,3 +104,16 @@ Applies when a named trans person is a subject. F: the article uses the name and
 pronouns the person uses. D: the article uses a former name or other pronouns as its
 own usage. X: both. NA: no named person. This variable describes practice. It applies a
 present-day standard to past texts, so report it as description, not as blame.
+
+## Open questions
+
+Source: the review of the R02-test run ([reviews/r02-test-review.md](reviews/r02-test-review.md)), 2026-12-12. The author decides each question. Each decision goes into the next codebook version.
+
+| ID | Question | Example from the review |
+| --- | --- | --- |
+| Q1 | Roundups, digests and transcripts: how to code a document with many items and one trans item? For example, code the trans item if it is a full item or segment, and N if it is a headline only. | Newsletter digests, wire bulletins, broadcast transcripts |
+| Q2 | L for victims and central non-parties: does L include a trans victim of a crime, an asylum seeker, or a trans person who is central to a legal dispute but is not a party? | A trans student at the center of a school dispute; a trans crime victim |
+| Q3 | LGBTQ+-wide items: does law or policy for LGBTQ+ people in general count as G when it has nothing specific to trans persons? | Pride explainers, grants to LGBTQ groups |
+| Q4 | United States scope: is the rule "United States publisher" or "United States story"? Some US aggregators carry foreign stories. Some US publishers have an empty Publisher Province. | Wire services with a US address; regional news services with no state |
+| Q5 | Citation-only records: how to treat a record with no full text in ProQuest? Such a record must not count as a true N. | A record with subject terms only |
+

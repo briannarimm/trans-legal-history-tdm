@@ -1,0 +1,108 @@
+group,planned_title,publication_title,date_range,proquest_id,source_type,subject,full_text
+core,New York Times,New York Daily Times (1851-1857),1851-1857,11558,Newspapers,General Interest Periodicals--United States,yes
+core,New York Times,New York Times (1857-1922),1857-1922,55428,Newspapers,General Interest Periodicals--United States,yes
+core,New York Times,New York Times (1923-2022),1923-2022,45545,Newspapers,General Interest Periodicals--United States,yes
+core,New York Times,New York Times,1980-current,11561,Newspapers,General Interest Periodicals--United States,yes
+core,New York Times,New York Times (2008-),2008-current,2045914,Newspapers,General Interest Periodicals--United States,yes
+core,New York Times,New York Times (Online),1996-current,2037333,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+core,New York Times,New York Times Magazine,1986-current,45547,Magazines,General Interest Periodicals--United States,yes
+core,New York Times,New York Times Book Review,1986-current,9197,Magazines,Literature | Publishing And Book Trade,yes
+core,New York Times,The New York Times,1996-1999,11562,Newspapers,Pop Culture | General Interest Periodicals--United States,no
+core,New York Times,The New York Times,1992-current,45131,Newspapers,General Interest Periodicals--France,yes
+core,New York Times,New York Times Español,2020-current,4789735,Newspapers,,yes
+core,New York Times,New York Times (Video),2017-current,2068913,Audio & Video Works,General Interest Periodicals--United States,yes
+core,Washington Post,The Washington Post (1877-1922),1877-1922,60400,Newspapers,,yes
+core,Washington Post,The Washington Post (1923-1954),1923-1954,47009,Newspapers,,yes
+core,Washington Post,The Washington Post and Times Herald (1954-1959),1954-1959,47011,Newspapers,,yes
+core,Washington Post,"The Washington Post, Times Herald (1959-1973)",1959-1973,47012,Newspapers,,yes
+core,Washington Post,The Washington Post (1974-2009),1974-2009,47130,Newspapers,General Interest Periodicals--United States,yes
+core,Washington Post,The Washington Post (pre-1997 Fulltext),1987-1996,47014,Newspapers,General Interest Periodicals--United States,yes
+core,Washington Post,The Washington Post,1988-current,10327,Newspapers,General Interest Periodicals--United States,yes
+core,Washington Post,The Washington Post,1996-1999,10328,Newspapers,Pop Culture | General Interest Periodicals--United States,no
+core,Washington Post,The Washington Post (2008-),2010-current,2045988,Newspapers,General Interest Periodicals--United States,yes
+core,Washington Post,The Washington Post (Online),2016-current,2042186,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+core,Washington Post,Washington Post - Blogs,2013-2020,2027631,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+core,Washington Post,The Washington Post Book World,1998-1998,5512,Newspapers,Literature | Publishing And Book Trade | Book Reviews,no
+core,Washington Post,Washington Post Video,2018-current,3882637,Audio & Video Works,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times (1881-1886),1881-1886,46998,Newspapers,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times (1886-1922),1886-1922,55410,Newspapers,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times (1923-1995),1923-2009,47001,Newspapers,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times (pre-1997 Fulltext),1985-1996,47000,Newspapers,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times,1996-current,46999,Newspapers,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times (1996-2017),1996-2017,2059537,Newspapers,General Interest Periodicals--United States,yes
+core,Los Angeles Times,Los Angeles Times (Online),2017-current,2044848,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+core,Los Angeles Times,"Los Angeles Times Blogs (Los Angeles, CA)",2014-2020,2032855,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,no
+core,Chicago Tribune,Chicago Daily Tribune (1847-1858),1849-1858,46848,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Press and Tribune (1858-1860),1858-1860,46849,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Tribune (1860-1872),1860-1872,46850,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Daily Tribune (1872-1922),1872-1922,55409,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Daily Tribune (1923-1963),1923-1963,46851,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Tribune (1963-1996),1963-1996,46854,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Tribune (pre-1997 Fulltext),1985-1996,46853,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Tribune,1989-current,46852,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Tribune (1997-2016),1997-2016,2068923,Newspapers,General Interest Periodicals--United States,yes
+core,Chicago Tribune,Chicago Tribune (Online),2017-current,2044847,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+core,Chicago Tribune,"Chicago Tribune Blogs (Chicago, IL)",2014-2015,2032768,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+core,Wall Street Journal,Wall Street Journal (1889-1922),1889-1922,55361,Newspapers,Business And Economics--Banking And Finance,yes
+core,Wall Street Journal,Wall Street Journal (1923-2014),1923-2014,45441,Newspapers,Business And Economics--Banking And Finance,yes
+core,Wall Street Journal,Wall Street Journal,1984-current,10482,Newspapers,Business And Economics--Banking And Finance,yes
+core,Wall Street Journal,Wall Street Journal,1991-2017,45902,Newspapers,Business And Economics--Banking And Finance,yes
+core,Wall Street Journal,Wall Street Journal (Online),2010-current,105983,"Blogs, Podcasts, & Websites",Business And Economics,yes
+core,Wall Street Journal,The Wall Street Journal Americas,2009-2017,54814,Newspapers,Business And Economics,yes
+core,Wall Street Journal,The Wall Street Journal Asia,1991-2017,28806,Newspapers,Business And Economics--Banking And Finance,yes
+core,Wall Street Journal,WSJ : the Magazine from the Wall Street Journal,2011-current,446299,Magazines,Lifestyle,yes
+core,St. Louis Post-Dispatch,St. Louis Evening Post (1878-1878),1878-1878,50817,Newspapers,General Interest Periodicals--United States,yes
+core,St. Louis Post-Dispatch,St. Louis Post and Dispatch (1878-1879),1878-1879,50818,Newspapers,,yes
+core,St. Louis Post-Dispatch,St. Louis Post - Dispatch (1879-1922),1879-1922,46178,Newspapers,General Interest Periodicals--United States,yes
+core,St. Louis Post-Dispatch,St. Louis Post - Dispatch (pre-1997 Fulltext),1988-1996,46177,Newspapers,General Interest Periodicals--United States,yes
+core,St. Louis Post-Dispatch,St. Louis Post - Dispatch,1989-current,46176,Newspapers,General Interest Periodicals--United States,yes
+core,St. Louis Post-Dispatch,St. Louis Post-Dispatch (1923-),2008-current,2044479,Newspapers,General Interest Periodicals--United States,yes
+core,St. Louis Post-Dispatch,"St. Louis Post-Dispatch Blogs (St Louis, MO)",2014-2015,2032819,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+black,Chicago Defender,The Chicago Defender (Big Weekend Edition) (1905-1966),1909-1921,28729,Newspapers,African American/Caribbean | Ethnic Interests,yes
+black,Chicago Defender,The Chicago Defender (National edition) (1921-1967),1921-1967,46913,Newspapers,African American/Caribbean | Ethnic Interests,yes
+black,Chicago Defender,Chicago Daily Defender (Daily Edition) (1960-1973),1960-1973,28728,Newspapers,African American/Caribbean | Ethnic Interests,yes
+black,Chicago Defender,Chicago Daily Defender (Big Weekend Edition) (1966-1973),1968-1973,28730,Newspapers,African American/Caribbean | Ethnic Interests,yes
+black,Chicago Defender,Chicago Defender (Big Weekend Edition) (1973-),1973-1980,28731,Newspapers,African American/Caribbean | Ethnic Interests,yes
+black,Chicago Defender,Chicago Defender (Daily Edition) (1973-),1973-2010,46777,Newspapers,General Interest Periodicals--United States | Ethnic Interests | African American/Caribbean,yes
+black,Chicago Defender,Weekend Chicago Defender (1980-2008),1976-2008,5013120,Newspapers,,yes
+black,Chicago Defender,Chicago Defender,1989-2019,46776,Newspapers,African American/Caribbean | Ethnic Interests | General Interest Periodicals--United States,yes
+black,Chicago Defender,Chicago Defender (Online),2008-current,4913651,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+black,Pittsburgh Courier,The Pittsburgh Courier (1911-1950),1911-1950,28476,Newspapers,,yes
+black,Pittsburgh Courier,Pittsburgh Courier (1955-1966),1955-1966,47066,Newspapers,African American/Caribbean,yes
+black,Pittsburgh Courier,New Pittsburgh Courier (1959-1965),1959-1965,26880,Newspapers,General Interest Periodicals--United States | Ethnic Interests | African American/Caribbean,yes
+black,Pittsburgh Courier,New Pittsburgh Courier (1966-1981),1966-1981,29170,Newspapers,Ethnic Interests | African American/Caribbean,yes
+black,Pittsburgh Courier,New Pittsburgh Courier (1981-),1981-2002,26879,Newspapers,General Interest Periodicals--United States | Ethnic Interests | African American/Caribbean,yes
+black,Pittsburgh Courier,New Pittsburgh Courier,1991-current,29169,Newspapers,African American/Caribbean | Ethnic Interests,yes
+black,Pittsburgh Courier,New Pittsburgh Courier (Online),2009-current,4911622,"Blogs, Podcasts, & Websites",General Interest Periodicals--United States,yes
+black,The Call (Kansas City),The Call (1933-),1933-2010,6425710,Newspapers,General Interest Periodicals--United States,yes
+black,St. Louis American,The St. Louis American (1949-2010),1949-2010,6614096,Newspapers,General Interest Periodicals--United States,yes
+lgbtq,The Advocate,The Advocate,1967-2015,2048941,Magazines,Lgbtq+,yes
+lgbtq,The Advocate,The Advocate,1989-2024,30237,Magazines,Lgbtq+,yes
+lgbtq,Windy City Times,Windy City Times,2008-2024,38413,Newspapers,Lgbtq+,yes
+lgbtq,Windy City Times,Windy City Times (Online),2024-current,7704769,Newspapers,Lgbtq+,yes
+lgbtq,Transgender Tapestry,Transgender Tapestry,1983-2005,2048945,Magazines,Lgbtq+ | Psychology,yes
+lgbtq,Transgender Tapestry,Transgender Tapestry,2005-2008,29627,Magazines,Psychology | Lgbtq+,yes
+lgbtq,Off Our Backs,Off Our Backs,1970-2008,32281,Magazines,Women's Interests,yes
+lgbtq,GCN: Gay Community News,GCN : Gay Community News,1980-1999,30464,Magazines,Lgbtq+,yes
+lgbtq,Gaysweek,Gaysweek,1977-1979,5426904,Magazines,Lgbtq+,yes
+lgbtq,Out,Out,1976-1977,4413466,Magazines,Lgbtq+ | Political Science--Civil Rights,not shown
+lgbtq,Out,Out,1992-2015,4413470,Magazines,Lgbtq+ | Women's Interests,not shown
+lgbtq,Out,Out,2006-current,33003,Magazines,Women's Interests | Lgbtq+,not shown
+lgbtq,The Gay & Lesbian Review Worldwide,The Gay & Lesbian Review Worldwide,1994-current,45917,Magazines,Lgbtq+,yes
+lgbtq,Lambda Book Report,Lambda Book Report,1990-2009,30747,Magazines,Publishing And Book Trade | Lgbtq+ | Literary And Political Reviews,yes
+opinion,Commentary,Commentary,1938-2000,1816616,Magazines,Jewish Studies | Religions And Theology | Literary And Political Reviews,yes
+opinion,Commentary,Commentary (pre-1986),1945-1985,41582,Magazines,Religions And Theology--Judaic | Literary And Political Reviews,yes
+opinion,Commentary,Commentary,1986-current,508,Magazines,Religions And Theology--Judaic | Literary And Political Reviews,yes
+opinion,National Review,National Review,1955-1995,1818404,Magazines,Humanities (General),not shown
+opinion,New Republic,"New Republic, 1913-1916",1913-1916,6571354,Archival Materials,History--History Of North And South America,yes
+opinion,New Republic,The New Republic,1914-2000,1816534,Magazines,History (General),no
+opinion,New Republic,The New Republic (pre-1988),1980-1987,41164,Magazines,General Interest Periodicals--United States | Political Science | Literary And Political Reviews,yes
+opinion,New Republic,The New Republic,1986-current,41165,Magazines,General Interest Periodicals--United States | Political Science | Literary And Political Reviews,yes
+opinion,Christianity Today,Christianity Today (pre-1986),1980-1985,41005,Magazines,Religions And Theology,yes
+opinion,Christianity Today,Christianity Today,1986-current,841,Magazines,Religions And Theology,yes
+opinion,Christian Century,The Christian Century,1986-current,40926,Magazines,Religions And Theology | Humanities: Comprehensive Works | Social Sciences: Comprehensive Works,yes
+opinion,Weekly Standard,The Weekly Standard,1995-2019,31786,Magazines,Political Science,yes
+missouri,Springfield News-Leader,Springfield News Leader,1999-current,52351,Newspapers,General Interest Periodicals--United States,yes
+missouri,St. Joseph News-Press,St. Joseph News - Press,1999-2023,28657,Newspapers,General Interest Periodicals--United States,yes
+missouri,Columbia Daily Tribune,Columbia Daily Tribune,2006-2013,25533,Newspapers,General Interest Periodicals--United States,yes
+missouri,Missouri Lawyers Media,NOT FOUND,,,,,

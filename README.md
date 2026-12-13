@@ -56,7 +56,7 @@ The numbers from Run 1 are unvalidated run output. They are not findings.
 | `NOTICE.md` | Which licence applies to which file. Third-party terms, including ProQuest TDM Studio |
 | `CITATION.cff` | How to cite this project |
 | `ai-disclosure/` | A log of all AI use in the project |
-| `docs/` | Method, codebook, data dictionary, run log, legal event table |
+| `docs/` | Method, codebook, prompts, sources, data dictionary, run log, legal event table |
 | `scripts/` | Python scripts that clean, sample and check result files |
 | `notebooks/` | Code for the TDM Studio Workbench notebook |
 | `data/` | Local data folder. The repository holds only its README. |
@@ -105,6 +105,8 @@ Historical and hostile terms for trans persons occur in queries, label names and
 - GPT can read period vocabulary as hostility.
 - The core panel has five national newspapers and one Missouri newspaper.
 - Some legal events occur in the same year.
+- The dataset uses LABELS AND LEGAL. Thus, label counts describe legal coverage only, not all coverage that uses a label.
+- The GPT codes are not validated. Each number that comes from GPT codes is machine coding data and is not human-reviewed.
 
 ## AI use
 
