@@ -1,6 +1,6 @@
 # Trans legal history in the United States press
 
-Status: work in progress. This file changes when the project is complete.
+Status: complete for the blog post of December 2026. No more runs are planned at this time.
 
 This project studies how the United States press writes about trans persons, from the 1950s to the present. It uses text and data mining (TDM) in ProQuest TDM Studio.
 
@@ -12,39 +12,44 @@ Each era uses different words for trans persons. Thus, the label is a variable i
 
 ## End product
 
-The end product is a blog post or a data essay with charts. The repository holds the method, the code and the documentation for that essay.
+The end product is a blog post with charts and interactive elements: "Analyzing how the news talks about trans issues: An experiment using ProQuest TDM Studio", <https://blog.briannaimm.com/posts/trans-legal-history-press-data>. The repository holds the method, the code and the documentation for that post.
+
+The tone measure in the research question did not work: the model coded 95.2% of the relevant documents as neutral. The post reports this result as a failed measure.
 
 ## Scope
 
 | Item | Decision |
 | --- | --- |
-| Period | 1950s to the present |
+| Period | 1 January 1950 to 12 December 2026 |
 | Geography | United States publishers only |
 | Sources | A core panel of six newspapers, plus comparison voices (Black press, LGBTQ press, opinion and religious magazines, Missouri press) |
 | Labels | A fixed label map of search strings by era (see [docs/method.md](docs/method.md)) |
 | Legal events | A fixed table of cases, statutes and executive actions (see [docs/events.csv](docs/events.csv)) |
-| Relevance coding | Five codes: P, L, G, O, N (see [docs/method.md](docs/method.md)) |
+| Dataset | `legal-core-voices`: 95,394 documents that have one or more labels and one or more legal words |
+| Coding | Six fields for each document: relevance, centrality, stance, frame, voice and names (see [docs/prompts.md](docs/prompts.md)) |
 
 ## Method in short
 
-1. Make datasets in ProQuest TDM Studio from selected titles and a label query.
-2. Count labels by year and publication in a Workbench notebook. Export the counts only.
-3. Code each document with the TDM Studio Research Assistant (a GPT tool). The prompt asks for a relevance code. Later prompts ask for tone codes.
+1. Make a dataset in ProQuest TDM Studio from selected titles and a query (labels AND legal words).
+2. Count labels by year and publication in a Workbench notebook (`notebooks/label_count_notebook.py`). Export the counts only.
+3. Code documents with the TDM Studio Research Assistant (a GPT tool, model gpt-4o-mini). One prompt gives six fields for each document. The tool codes a maximum of 50,000 documents in one run.
 4. Clean each result file with `scripts/summarize_run.py`. The script keeps United States publishers only. It marks repeat rows and noise items (advertisements, corrections, indexes).
-5. Draw a sample of 200 or more rows with `scripts/make_audit_sample.py`. A person codes the sample by hand.
-6. Compare hand codes and GPT codes with `scripts/agreement.py`. The script calculates Cohen's kappa and precision for each code.
-7. Use GPT codes as findings only after validation.
+5. Calculate label shares, frame shares and the comparisons near legal events with `scripts/blog-post/analyze.py`.
+
+The project planned a hand-coded sample to validate the GPT codes (`scripts/make_audit_sample.py`, `scripts/agreement.py`). The author decided not to do this validation for the blog post. Thus, each number that comes from GPT codes is machine coding data and is not human-reviewed. See [docs/method.md](docs/method.md), section 6.1.
 
 Each run has a row in [docs/run-log.csv](docs/run-log.csv). The full method is in [docs/method.md](docs/method.md).
 
 ## Status of the runs
 
-| Run | Status |
-| --- | --- |
-| Run 1: "Trans lawyers in the news" | Complete. Cleaned. Not validated. |
-| Run 2: five relevance codes on the Run 1 dataset | Planned. A test on a small dataset comes first. |
+| Run | Dataset and prompt | Status |
+| --- | --- | --- |
+| R01 | "Trans lawyers in the news" (41,020 documents), yes or no prompt | Complete. Not used in the blog post. |
+| R02-test | A test dataset of 200 documents, five relevance codes | Complete. Not used in the blog post. |
+| R02 | "Trans lawyers in the news", five relevance codes | Complete. Not used in the blog post, apart from one number on repeat rows. |
+| R03 | `legal-core-voices` (95,394 documents), six fields | Complete. 49,680 answers, 46,970 rows after cleaning, 28,609 relevant. The blog post uses this run. |
 
-The numbers from Run 1 are unvalidated run output. They are not findings.
+No run is validated against hand codes.
 
 ## Repository contents
 
@@ -58,6 +63,7 @@ The numbers from Run 1 are unvalidated run output. They are not findings.
 | `ai-disclosure/` | A log of all AI use in the project |
 | `docs/` | Method, codebook, prompts, sources, data dictionary, run log, legal event table |
 | `scripts/` | Python scripts that clean, sample and check result files |
+| `scripts/blog-post/` | Python scripts that make the numbers, the figure and the interactive elements of the blog post |
 | `notebooks/` | Code for the TDM Studio Workbench notebook |
 | `data/` | Local data folder. The repository holds only its README. |
 
@@ -71,7 +77,7 @@ To read an article, open its ProQuest URL (`https://www.proquest.com/docview/<GO
 
 ## Requirements
 
-- Python 3.9 or later. The scripts use the Python standard library only.
+- Python 3.9 or later. The scripts in `scripts/` use the Python standard library only. The scripts in `scripts/blog-post/` also need pandas, NumPy and Matplotlib.
 - Access to ProQuest TDM Studio, for new runs only.
 
 ## Use the scripts
@@ -106,11 +112,15 @@ Historical and hostile terms for trans persons occur in queries, label names and
 - The core panel has five national newspapers and one Missouri newspaper.
 - Some legal events occur in the same year.
 - The dataset uses LABELS AND LEGAL. Thus, label counts describe legal coverage only, not all coverage that uses a label.
+- The Research Assistant coded 49,680 of the 95,394 documents. The tool has a limit of 50,000 documents for each run. How the tool selects the documents is not known.
+- The stance (tone) measure did not work: 95.2% of the relevant documents have the code "neutral".
 - The GPT codes are not validated. Each number that comes from GPT codes is machine coding data and is not human-reviewed.
 
 ## AI use
 
-This project uses AI tools. The log in [ai-disclosure/ai-use-log.md](ai-disclosure/ai-use-log.md) records each use.
+Two AI systems had a part in this project. The Research Assistant in TDM Studio (gpt-4o-mini) coded the documents. Claude (Anthropic) helped to design the method, wrote the scripts and the notebook code, cleaned the result files, and made the charts and the interactive elements for the blog post.
+
+The log in [ai-disclosure/ai-use-log.md](ai-disclosure/ai-use-log.md) records each use.
 
 ## Licence
 

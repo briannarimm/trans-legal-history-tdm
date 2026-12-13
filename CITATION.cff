@@ -5,7 +5,9 @@ type: software
 authors:
   - family-names: Imm
     given-names: Brianna R.
-date-released: 2026-12-12
+date-released: 2026-12-13
+repository-code: "https://github.com/briannarimm/trans-legal-history-tdm"
+url: "https://blog.briannaimm.com/posts/trans-legal-history-press-data"
 license:
   - MIT
   - CC-BY-4.0

@@ -267,3 +267,30 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author decided which parts Claude drafts. The author drafts the opening, all interpretation and the end, and reviews all text.
 - **Output:** `drafts/blog-post/trans-legal-history-press-data.md`, `drafting-notes.md`, `publication-sheet.md`, `number-check.md` (local only, git-ignored).
 - **Status:** Draft. Some footnotes have a flag "not verified". The author must resolve each flag before publication.
+
+## AI-030
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** Claude read the 22 PDF files of secondary literature in the local folder `trans-legal-history-journal-articles/` (20 different works). For each work, Claude read the abstract, the introduction, the structure and the conclusion, and searched for passages on labels, the press and the legal events. Claude did not read each page. Claude wrote a review that compares the works with the blog post draft and gives 16 suggestions for the post. Claude also ran two preliminary checks on the local derived data: label shares for the LGBTQ press and for the core newspapers, and a keyword search of the titles of crime-frame documents.
+- **Human role:** The author collected the works and asked for the review. The author decides which suggestions to use and writes all interpretation.
+- **Output:** A review document outside the repository. No change to the blog post draft, the scripts or the data. No article text is in a tracked file.
+- **Status:** The two checks are not in the analysis script or the number check. The citations and the facts from the works are not verified against the page. Numbers from GPT codes are machine coding data and are not human-reviewed.
+
+## AI-031
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** The author wrote the commentary of the blog post. Claude put the author's text in the post file and proposed wording and edits for some passages from the author's notes. On the author's instruction, Claude removed the summary box, changed the list of limits to one paragraph, and added the author's note that a split of the dataset by date could get around the limit of 50,000 documents. Claude also made a preview of the draft on the author's blog (an unpublished draft).
+- **Human role:** The author wrote the notes and the commentary. The author accepted, changed or rejected each proposal and decided the final text. The commentary in the published post is the author's text.
+- **Output:** A draft post file (local only, git-ignored). No change to the scripts or the data. No article text is in a tracked file.
+- **Status:** Complete. Numbers from GPT codes are machine coding data and are not human-reviewed.
+
+## AI-032
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** Claude read the final version of the blog post and compared it with the tables and the number check. Claude checked the citations in the footnotes against published pages (Federal Register, Supreme Court, state legislatures, SCOTUSblog, the Missouri governor's office) and gave the author the corrected footnote text. Claude wrote the credit line and the alternative text for the header image. Claude prepared the repository for public release: an update of `README.md`, `scripts/README.md` and `CITATION.cff`; the blog-post scripts in `scripts/blog-post/`; and removal of the document-level review log from `docs/reviews/r02-test-review.md`.
+- **Human role:** The author selected the image, made each edit in the post and decided the final text. The author commits and publishes the repository.
+- **Output:** The files named above. No article text and no document-level data is in a tracked file of this version.
+- **Status:** Not verified: the legislature number of the Idaho citation, and the page numbers of the bound session laws. An earlier commit holds the review log with document IDs and titles.
