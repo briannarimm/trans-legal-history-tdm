@@ -294,3 +294,39 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author selected the image, made each edit in the post and decided the final text. The author commits and publishes the repository.
 - **Output:** The files named above. No article text and no document-level data is in a tracked file of this version.
 - **Status:** Not verified: the legislature number of the Idaho citation, and the page numbers of the bound session laws. An earlier commit holds the review log with document IDs and titles.
+
+## AI-033
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** Claude sent the author 11 questions on the findings of the literature review (AI-030). From the answers of the author, Claude wrote a new version of the blog post (v3). Claude wrote the footnotes to the secondary literature, one new table (label shares for the queer press and the core newspapers), the list of query gaps and the reading list. Claude also wrote the sentences that put the notes of the author into the text. Claude wrote `literature_checks.py` and ran it on the local derived data. Claude checked each fact from the secondary literature against the page of the PDF, and one newspaper headline against the live page.
+- **Human role:** The author answered each question, decided which findings go into the post and gave the wording for the commentary. The author reviews and rewrites all new commentary.
+- **Output:** `drafts/blog-post/trans-legal-history-press-data-v3-articles.md`, `drafts/blog-post/analysis/literature_checks.py`, `drafts/blog-post/analysis/out/lit_*.csv`, additions to `drafts/blog-post/number-check.md` (local only, git-ignored).
+- **Status:** Draft. The new commentary sentences are a first version from the notes of the author. One case citation (Peipho v. Peipho) is not checked against the reporter. Numbers from GPT codes are machine coding data and are not human-reviewed.
+
+## AI-034
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** The author approved v3 of the blog post (AI-033). Claude put the v3 changes into the Markdown of the live post from the blog editor and kept the image and the three embeds. Claude corrected seven errors of grammar and punctuation and gave the author a list of them. On the instruction of the author, Claude changed each bare web address in the footnotes to linked text. Claude also put the same text in the draft file of the private blog repository and updated one test for the new title.
+- **Human role:** The author approved v3, asked for the grammar check and pastes the file into the blog editor. The author decides the final text.
+- **Output:** `drafts/blog-post/trans-legal-history-press-data-v3-paste.md` (local only, git-ignored). No change to the scripts or the data. No article text is in a tracked file.
+- **Status:** Complete. One case citation (Peipho v. Peipho) is not checked against the reporter. Numbers from GPT codes are machine coding data and are not human-reviewed.
+
+## AI-035
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude made a word cloud of the labels for the section "The words the press used to talk about trans people". Claude wrote `make_wordcloud.py`. The script uses the exact string-match label counts, not GPT codes. It makes one panel for each of four eras. The size of a word grows with the number of documents in the era that use it. Claude also wrote the alt text, the caption and the place in the post for the image.
+- **Human role:** The author asked for the figure and decides if and where it goes in the post.
+- **Output:** `drafts/blog-post/figures/label-wordcloud-eras.png`, `drafts/blog-post/figures/label-wordcloud-eras-counts.csv`, `drafts/blog-post/figures/label-wordcloud-insert.md`, `drafts/blog-post/analysis/make_wordcloud.py` (local only, git-ignored).
+- **Status:** Draft, for review by the author. The 103 matches for "trans woman" or "trans man" in 1950 to 1979 are not checked.
+
+## AI-036
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude did a copy edit of the final Markdown of the blog post from the blog editor. Claude compared the text with v3 (AI-034) to find the new parts, and checked the new numbers (the word cloud alt text and the two bar charts) against the analysis outputs. Claude made 22 small edits for clarity and grammar, changed straight quotes and apostrophes in the prose to curly marks, removed three em dashes, and removed one list of query gaps that occurred two times. Claude also put the same text in the draft file of the private blog repository.
+- **Human role:** The author wrote the new text, asked for the copy edit and decides the final text. The author pastes the file into the blog editor.
+- **Output:** `drafts/blog-post/trans-legal-history-press-data-final-paste.md` (local only, git-ignored). No change to the scripts or the data. No article text is in a tracked file.
+- **Status:** Complete. Numbers from GPT codes are machine coding data and are not human-reviewed. The statement "Use of AI in this project" in the post does not name the drafting and editing help in AI-031, AI-033, AI-034 and this entry. The author decides that wording.
