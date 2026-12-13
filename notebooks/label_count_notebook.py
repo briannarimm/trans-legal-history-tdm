@@ -39,7 +39,7 @@ TAGS = {
     "source_type": "SourceRollupType",  # source type, for example Newspapers
     "doctype": "mstar",                 # document type
 }
-TEXT_TAGS = ["Text", "AbsText"]   # full text first; the abstract if there is no full text
+TEXT_TAGS = ["Text", "HiddenText", "AbsText"]   # full text; then full-page OCR; then the abstract
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -130,7 +130,7 @@ counts["n_docs"] = group.size()
 counts["n_any_label"] = group["any_label"].sum()
 counts = counts.reset_index()
 
-OUT = "label_counts_" + DATASET + ".csv"
+OUT = "legal_core_label_counts.csv"
 counts.to_csv(OUT, index=False)
 print(counts.shape, round(os.path.getsize(OUT) / 1e6, 3), "MB")
 

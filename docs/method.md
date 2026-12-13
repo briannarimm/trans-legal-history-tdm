@@ -174,6 +174,28 @@ s(l,t) = n(l,t) / N(t)
 - `n(l,t)`: the number of documents in year *t* that use label *l*.
 - `N(t)`: the number of documents in year *t* that use one or more labels. `umbrella` and `jorgensen` are not in `N(t)`. The project reports them separately.
 
+### 3.4 Label counts for legal-core-voices (2026-12-12)
+
+The Workbench notebook (`notebooks/label_count_notebook.py`) counted labels in all 95,394 documents. The export file holds counts only.
+
+| Item | Value |
+| --- | --- |
+| Export file | `legal_core_label_counts.csv`: 1,334 rows (year and publication), 0.16 MB |
+| Documents | 95,394 |
+| Documents with one or more core labels | 81,804 |
+| Text source: `Text` | 69,280 |
+| Text source: `HiddenText` (OCR of the full page) | 26,009 |
+| Text source: `AbsText` (abstract only) | 83 |
+| No text | 22 |
+
+Outputs (local, git-ignored): `data/processed/label-counts/` holds the export file, a table of label shares for 5-year periods (`label_share_5yr.csv`) and a chart (`label_curve_5yr.png`).
+
+Limits of these counts:
+
+- Shares before 1965 come from 30 to 54 documents in each period. Do not use them as trends.
+- Matches for `trans_noun` before 1970 are probably OCR noise.
+- `HiddenText` is OCR of the full page. A match can come from a different article on the same page.
+
 ## 4. Relevance codes
 
 The Research Assistant gives each document one code. If two codes apply, the code that is higher in the table applies.
@@ -255,3 +277,4 @@ Each run gets a row in [run-log.csv](run-log.csv). The row gives the dataset, qu
 | 2026-12-13 | Decision: no audit or validation of GPT codes for the blog article. Each GPT-code number has the caveat "Machine coding data. Not human-reviewed." (section 6.1). The label-count notebook uses the Python standard library and the tags of the Workbench dataset. |
 | 2026-12-12 | Run 3 started on legal-core-voices with prompt P3.1 (six fields). The tool showed "50,000 of 95394 docs". A limit of 50,000 documents for each run is possible but not confirmed. |
 | 2026-12-12 | Confirmed: the Research Assistant codes a maximum of 50,000 documents in one run (section 1.2). R03 codes 50,000 of 95,394 documents. |
+| 2026-12-12 | Label counts for legal-core-voices added (section 3.4). R03 result received and cleaned (run log). |

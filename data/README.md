@@ -36,7 +36,11 @@ The files in `data/raw/<RUN_ID>/` are working copies. The scripts read them. For
 | `run02-full_50621-Translawyersinthenews_project_results.csv` | `raw/R02/` | 40,575 | Research Assistant, Run 2 (P2.2) |
 | `r02_clean.csv`, `r02_report.md` | `processed/R02/` | 40,575 (19,282 with `keep = 1`) | `scripts/summarize_run.py` |
 | `r02_audit_blind.csv` | `processed/R02/` | 233 | `scripts/make_audit_sample.py`. The author codes this sheet. |
-| `r02_audit_key.csv` | `processed/R02/key_do_not_open/` | 233 | GPT codes for the sample. Do not open before the hand coding is complete. |
+| `r02_audit_key.csv` | `processed/R02/key_do_not_open/` | 233 | GPT codes for the sample. Not used (no audit, author decision 2026-12-13). |
+| `run03_50621-legal-core-voices_project_results.csv` | `raw/R03/` | 49,680 | Research Assistant, Run 3 (P3.1) |
+| `r03_clean.csv`, `r03_report.md` | `processed/R03/` | 46,970 | Parse of the six fields; removal of invalid answers and repeats |
+| `legal_core_label_counts.csv` | `processed/label-counts/` | 1,334 | Workbench notebook export (counts only) |
+| `label_share_5yr.csv`, `label_curve_5yr.png` | `processed/label-counts/` | Not applicable | Label shares for 5-year periods and chart |
 
 The columns are in [../docs/data-dictionary.md](../docs/data-dictionary.md).
 

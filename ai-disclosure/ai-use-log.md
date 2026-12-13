@@ -222,3 +222,21 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author confirmed the limit.
 - **Output:** Changes to the three files above.
 - **Status:** Draft. Waiting for review by the author.
+
+## AI-025
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude made a table of label shares for 5-year periods and a chart from the label-count export of legal-core-voices. Claude recorded the counts and their limits in `docs/method.md` (section 3.4). Claude changed the text tags in `notebooks/label_count_notebook.py` to agree with the Workbench version (`Text`, `HiddenText`, `AbsText`).
+- **Human role:** The author ran the notebook in the Workbench and exported the counts.
+- **Output:** `label_share_5yr.csv` and `label_curve_5yr.png` (local only). Changes to `docs/method.md`, `data/README.md` and the notebook.
+- **Status:** The counts come from pattern matches, not from AI coding. Shares before 1965 rest on few documents.
+
+## AI-026
+
+- **Date:** 2026-12-13
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude cleaned the R03 result file (prompt P3.1, six fields) and wrote a report. Claude removed 43 rows with no valid relevance code and removed title+date repeats. Claude compared the coverage of the 50,000-document limit by decade with the full dataset.
+- **Human role:** The author supplied the result file.
+- **Output:** `r03_clean.csv` and `r03_report.md` (local only). Changes to `docs/run-log.csv` and `data/README.md`.
+- **Status:** No audit (see AI-021). All R03 numbers are machine coding data and are not human-reviewed.
