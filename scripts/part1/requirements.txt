@@ -1,11 +1,11 @@
 # Part 1 (law of the label): local environment. Step P0-08.
-# Python: use the same minor version as the TDM Studio Workbench (check with: import sys; print(sys.version)).
+# Python 3.10 (TDM Studio Workbench on 20 Dec 2026: Python 3.10.20, pandas 2.3.3, numpy 2.2.6, matplotlib 3.10.9).
 # After install, record the exact versions: pip freeze > scripts/part1/requirements-lock.txt
-pandas>=2.1
-numpy>=1.26
+pandas==2.3.3
+numpy==2.2.6
 scipy>=1.11
 statsmodels>=0.14
-matplotlib>=3.8
+matplotlib==3.10.9
 convokit>=3.0
 pypdf>=4.0
 requests>=2.31

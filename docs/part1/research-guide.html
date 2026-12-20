@@ -78,24 +78,33 @@ print(platform.platform())
 out = subprocess.run([sys.executable, &quot;-m&quot;, &quot;pip&quot;, &quot;list&quot;, &quot;--format=freeze&quot;], capture_output=True, text=True).stdout
 keep = (&quot;pandas&quot;, &quot;numpy&quot;, &quot;scipy&quot;, &quot;statsmodels&quot;, &quot;matplotlib&quot;, &quot;lxml&quot;, &quot;nltk&quot;, &quot;scikit-learn&quot;)
 print(&quot;\n&quot;.join(l for l in out.splitlines() if l.lower().startswith(keep)))</code></pre></div>
+<p class="done-note">Read on 20 Dec 2026 from the Workbench:</p>
+<table><thead><tr><th>Item</th><th>Workbench version</th><th>Local environment</th></tr></thead><tbody>
+<tr><td>Python</td><td>3.10.20 (conda-forge, Linux x86_64)</td><td><code>python=3.10</code></td></tr>
+<tr><td>pandas</td><td>2.3.3</td><td><code>pandas==2.3.3</code></td></tr>
+<tr><td>numpy</td><td>2.2.6</td><td><code>numpy==2.2.6</code></td></tr>
+<tr><td>matplotlib</td><td>3.10.9 (matplotlib-inline 0.2.2)</td><td><code>matplotlib==3.10.9</code></td></tr>
+<tr><td>scipy, statsmodels</td><td>Not in the Workbench list</td><td>Local only (phase 6 runs on the Mac)</td></tr>
+</tbody></table>
+<p>The Workbench has no scipy and no statsmodels in this list. <code>data-collection.ipynb</code> does not use them. Run the box again if ProQuest updates the Workbench.</p>
+<p>Not checked: that ConvoKit installs with numpy 2.2.6. If <code>pip install</code> reports a conflict for convokit, make a second environment for section 7 and 8 only (<code>conda create -n part1-convokit python=3.10</code>, then <code>pip install convokit pandas</code>). Those sections only write CSV files, so the versions do not change the counts.</p>
 <h3>2. Make the same environment on the Mac</h3>
 <div class="box shell"><div class="boxhead"><span class="lang">Terminal</span><span class="btitle">Terminal</span><button class="copy" type="button">Copy</button></div><pre><code># 1. Install Miniforge (once)
 brew install --cask miniforge
 conda init zsh   # then open a new terminal window
 
-# 2. Make the environment with the same Python minor version as the Workbench (example: 3.10)
+# 2. Make the environment with the Python version of the Workbench (3.10, read on 20 Dec 2026)
 conda create -n part1 python=3.10 -y
 conda activate part1
 
-# 3. Install the packages, then fix pandas and numpy to the Workbench versions if they differ
+# 3. Install the packages. requirements.txt has the Workbench versions of pandas, numpy and matplotlib
 cd ~/Documents/Programming/trans-legal-history-tdm
 pip install -r scripts/part1/requirements.txt
-# pip install &quot;pandas==X.Y.Z&quot; &quot;numpy==X.Y.Z&quot;     # versions from the Workbench check
 pip freeze &gt; scripts/part1/requirements-lock.txt
 
 # 4. Register the kernel and open JupyterLab
 python -m ipykernel install --user --name part1 --display-name &quot;Python (part1)&quot;
-jupyter lab notebooks/part1/</code></pre><p class="boxnote">Use the Python minor version from step 1. Choose the kernel "Python (part1)" in JupyterLab.</p></div>
+jupyter lab notebooks/part1/</code></pre><p class="boxnote">Choose the kernel "Python (part1)" in JupyterLab. If the Workbench versions change, change the three lines in requirements.txt.</p></div>
 <h3>3. Folder map</h3>
 <table><thead><tr><th>Purpose</th><th>TDM Studio Workbench</th><th>Local repo</th></tr></thead><tbody>
 <tr><td>Kit (code and word lists)</td><td><code>SageMaker/part1/</code> (written by cell 1.1)</td><td><code>scripts/part1/</code>, <code>docs/part1/</code></td></tr>
