@@ -348,3 +348,66 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author asked for the new images and uploads them in place of the old files.
 - **Output:** `drafts/blog-post/figures-v2/label-curve-5yr.png`, `drafts/blog-post/figures-v2/label-wordcloud-eras.png` and its counts file (local only, git-ignored), `scripts/blog-post/make_figure.py`.
 - **Status:** For review by the author. The figures use string-match counts, not GPT codes.
+
+## AI-039
+
+- **Date:** 2026-12-15
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude proposed legal angles for a law review article from the project data. The author chose "law of the label". Claude checked candidate corpora on the web (CourtListener bulk data, Caselaw Access Project, LegiScan, ConvoKit Supreme Court corpus, BYU SCOTUS corpus) and wrote an article prospectus.
+- **Human role:** The author chose the angle, gave the ProQuest database list and the target journal, and reviewed the prospectus.
+- **Output:** Prospectus as a Claude Doc (not in the repo).
+- **Status:** Superseded by AI-040 and AI-043.
+
+## AI-040
+
+- **Date:** 2026-12-16
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude divided the project into two articles. Part 1 (data mining, no GPT codes) has a new prospectus with the author's notes (position from the party of the appointing president, a hand code of law direction, the marker dictionary, H5 as a synthesis of H2 and H3). Part 2 (GPT model as a measure) has a separate plan that is on hold.
+- **Human role:** The author decided the split and the content of each part, and wrote the notes that Claude put into the documents.
+- **Output:** Part 1 prospectus and Part 2 plan as Claude Docs (not in the repo).
+- **Status:** For review by the author.
+
+## AI-041
+
+- **Date:** 2026-12-16
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude made a step tracker for Part 1 (a Claude Sheet with instructions, reasons and completion conditions for each step) and a kanban board in Markdown. Claude answered questions on the ConvoKit download, the bulk download of court data, Google Colab and the run time on the local machine.
+- **Human role:** The author fixed the final corpora, corrected the scope (regulations are part of ProQuest Congressional), and asked for the board format.
+- **Output:** Tracker (Claude Sheet) and `law-of-the-label-part1-kanban.md` (project files, not in the repo).
+- **Status:** Superseded in part by AI-043.
+
+## AI-042
+
+- **Date:** 2026-12-16
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** Claude read the comments that the author wrote in the tracker and the prospectus, and did what each comment asked. Changes: the Caselaw Access Project and LegiScan are removed; court opinions come from COLD Cases (CourtListener on Hugging Face); state bills come from the Trans Legislation Tracker list; H6 is the lead hypothesis; the common-cause check is firm; steps on dataset slots, disk space, CourtListener terms and the database picker are removed. The tracker has 78 steps now. Claude made the kanban board again.
+- **Human role:** The author wrote the instructions as comments in the two documents.
+- **Output:** Tracker, prospectus and kanban board (not in the repo).
+- **Status:** For review by the author.
+
+## AI-043
+
+- **Date:** 2026-12-16
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude wrote the Part 1 kit: `docs/part1/protocol.md` (draft 1.0), `label-map.csv` (version 1.0 draft, with the query-gap labels), `marker-dictionary.csv` (skeleton), the corpus register and run log (headers), templates (Supreme Court case list, state bills, justices, first use, precision, ProQuest totals), `data-dictionary.md` (skeleton), `scripts/part1/part1_lib.py` (count code for TDM Studio and the local machine), `test_part1_lib.py` (20 test sentences), `cold_count.py` (count of COLD Cases with checkpoints), `part1_analysis.py` (shares, crossover, midpoint, Toda-Yamamoto test, break year, Wilson intervals), `requirements.txt`, and the notebooks `notebooks/part1/data-collection.ipynb` and `notebooks/part1/local-data-processing.ipynb`. Claude tested the code on small sample files that Claude made (not real data): 20 of 20 test sentences pass. Download, ConvoKit and judge-file cells need the network and were not run.
+- **Human role:** The author asked for the files and the notebook names, and decides the protocol, the patterns and the in-scope labels at the freeze (steps P0-02, P0-06, P0-07).
+- **Output:** The files above (not committed).
+- **Status:** For review by the author. No real data was counted.
+
+## AI-044
+
+- **Date:** 2026-12-16
+- **Tool:** Claude (Claude Opus 5.5), Anthropic.
+- **Task:** On the request of the author, Claude wrote a research guide in HTML for phases 0 to 6: the dataset queries in copy boxes, the notebook code in copy boxes, the local Jupyter setup that mirrors the TDM Studio environment, and checklists for each step.
+- **Human role:** The author asked for the guide and its features.
+- **Output:** `docs/part1/research-guide.html` (not committed).
+- **Status:** For review by the author. The queries must be tested in TDM Studio before the datasets are built.
+
+## AI-045
+
+- **Date:** 2026-12-20
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** On the request of the author, Claude made the Part 1 setup final. (1) Protocol: Claude read `docs/part1/protocol.md` and made small changes (section 4.1 for court opinions through the CourtListener API, a search-check rule, a note on the partial year 2026, a change-log row) and set it to version 1.0 final. (2) Claude set the header of `label-map.csv` to frozen 1.0 and of `marker-dictionary.csv` to final 1.0. No pattern was changed. (3) The author decided that court opinions come directly from the CourtListener API. Claude wrote `scripts/part1/cl_api.py` (search queries, response cache, request budget) and `docs/part1/courtlistener-queries.csv` (one query for each label and marker), and changed the three notebooks, the data dictionary and the research guide to this design. The earlier script for a copy of the data on another site was removed from the kit. (4) Claude wrote skeleton record files in `docs/part1/` (README, datasets, search log, totals, notebook tags, API fields, first use, justices, votes, law-direction rule, recall notes, Tracker correspondence, number check). (5) Claude updated the article tracker, the kanban file and the prospectus.
+- **Human role:** The author reviewed and approved the label map and the marker dictionary, decided that the protocol and the plan are final, decided the CourtListener API route, and reviews the commit before the push.
+- **Output:** The files above. Checks: `test_part1_lib.py` passes (20 of 20). The notebooks ran on synthetic data with a simulated API. No request was made with the new code to the real API, and no real data was counted. One test search was made through a CourtListener connector to read the response fields.
+- **Status:** For review by the author. Because of the request limits, the court counts come from the CourtListener search index and not from a full-text count: the search check (step P4-01) must confirm that the queries and the label-map patterns agree.

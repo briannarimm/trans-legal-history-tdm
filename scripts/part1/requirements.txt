@@ -1,0 +1,13 @@
+# Part 1 (law of the label): local environment. Step P0-08.
+# Python: use the same minor version as the TDM Studio Workbench (check with: import sys; print(sys.version)).
+# After install, record the exact versions: pip freeze > scripts/part1/requirements-lock.txt
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+statsmodels>=0.14
+matplotlib>=3.8
+convokit>=3.0
+pypdf>=4.0
+requests>=2.31
+jupyterlab>=4.0
+ipykernel>=6.25

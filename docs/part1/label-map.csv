@@ -1,0 +1,32 @@
+# Label map for Part 1 (law of the label). version: 1.0 (FROZEN 20 Dec 2026, step P0-06). Do not change a pattern: a change needs a new version and a protocol change-log row.
+# Columns: label_id, family, regex (Python re), case_sensitive (1 = no re.I), in_scope (1 = article label), in_denominator (1 = counts in the share denominator), notes
+label_id,family,regex,case_sensitive,in_scope,in_denominator,notes
+sex_change,medical-old,\bsex[- ]change\b|\bchanged sex\b|\bsex conversion\b,0,0,1,Early press phrase
+impersonator,stage,\b(?:fe)?male impersonators?\b,0,0,1,Stage sense is frequent: check precision
+cross_dress,conduct,\bcross[- ]?dress(?:er|ers|ing|ed|es)?\b,0,0,1,Query gap from the blog review; conduct word in old ordinances
+transvestite,medical-old,\btransvestites?\b|\btransvestism\b,0,1,1,In scope
+jorgensen,name,\bChristine Jorgensen\b,0,0,0,Name; not a label (excluded from denominator)
+transsexual,medical,\btranssexual(?:s|ism|ity)?\b,0,1,1,In scope
+transexual,medical,\btransexual(?:s|ism|ity)?\b,0,0,1,Query gap: one-s spelling; report with transsexual
+sex_reassignment,medical,\bsex[- ]reassignment\b,0,0,1,
+gender_dysphoria,medical,\bgender dysphoria\b,0,1,1,In scope (with gid)
+gid,medical,\bgender identity disorders?\b,0,1,1,In scope (with gender_dysphoria)
+transgender,identity,\btransgenders?\b,0,1,1,In scope
+transgendered,identity,\btransgendered\b,0,1,1,In scope (with transgender)
+transgenderism,identity,\btransgenderism\b,0,0,1,
+gender_identity,identity,\bgender identit(?:y|ies)\b(?! disorder),0,1,1,In scope; excludes gender identity disorder
+gender_expression,identity,\bgender expressions?\b,0,0,1,
+umbrella,umbrella,\b(?:GLBT|LGBT),1,0,0,Case-sensitive; umbrella term (excluded from denominator)
+trans_noun,identity,\btrans (?:wom[ae]n|m[ae]n)\b,0,0,1,
+trans_people,identity,\btrans (?:people|persons?|individuals?|folks?|youth|kids|students?|athletes?)\b,0,0,1,Query gap from the blog review
+cisgender,identity,\bcisgender(?:ed)?\b,0,0,1,
+nonbinary,identity,\bnon[- ]?binary\b,0,0,1,Other senses (computing): check precision
+gender_nonconforming,identity,\bgender[- ]non[- ]?conforming\b,0,0,1,
+bathroom_bill,policy,\bbathroom bills?\b,0,0,1,
+preferred_pronouns,policy,\bpreferred pronouns?\b,0,0,1,
+gender_affirming_care,policy,\bgender[- ]affirming (?:care|treatment|medical care|surgery)\b,0,0,1,
+biological_sex,restrictive,\bbiological (?:sex|males?|females?)\b,0,1,1,In scope; also used as a marker
+gender_ideology,restrictive,\bgender ideology\b,0,0,1,
+detransition,restrictive,\bdetransition\w*,0,0,1,
+sex_based_rights,restrictive,\bsex[- ]based rights\b,0,0,1,
+gender_critical,restrictive,\bgender[- ]critical\b,0,1,1,In scope

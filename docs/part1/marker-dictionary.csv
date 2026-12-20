@@ -1,0 +1,15 @@
+# Marker dictionary for Part 1. version: 1.0 (FINAL 20 Dec 2026, step P0-07). A change needs a new version and a protocol change-log row.
+# {LABEL} is replaced by the in-scope label patterns from label-map.csv. window_words = 0: the pattern must match as written.
+# window_words > 0: the marker counts only if an in-scope label occurs within that many words before or after it.
+# status: core = in the main measure; candidate = test in P4-05 before use.
+marker_id,group,regex,case_sensitive,window_words,status,notes
+so_called,delegitimizing,\bso[- ]called\s+["“']?(?:{LABEL}),0,0,core,so-called applied to a label
+claims_to_be,delegitimizing,\bclaim(?:s|ed|ing)? to be (?:a |an )?(?:wom[ae]n|m[ae]n|female|male|girl|boy)\b,0,15,core,Near a label
+identifies_as,delegitimizing,\bidentif(?:y|ies|ied|ying) as (?:a |an )?(?:wom[ae]n|m[ae]n|female|male|girl|boy)\b,0,15,candidate,Can be neutral: test in P4-05
+biological_sexed_noun,delegitimizing,\bbiological(?:ly)? (?:males?|females?|m[ae]n|wom[ae]n|boys?|girls?)\b,0,25,core,Overlaps label biological_sex for males/females
+born_sex,delegitimizing,\bborn (?:a )?(?:males?|females?|m[ae]n|wom[ae]n|boys?|girls?)\b,0,25,core,
+quoted_label,delegitimizing,["“](?:{LABEL})["”],0,0,core,Label inside quotation marks (scare quotes or quotation: check)
+self_described,delegitimizing,\bself[- ](?:described|identified|proclaimed)\s+(?:{LABEL}),0,0,candidate,
+trans_woman,affirming,\btrans(?:gender)? wom[ae]n\b,0,0,core,
+trans_man,affirming,\btrans(?:gender)? m[ae]n\b,0,0,core,
+assigned_at_birth,affirming,\bassigned (?:male|female) at birth\b,0,0,candidate,
