@@ -1,4 +1,4 @@
-case_id,case_name,citation,argued,decided,convokit_case_id,cl_cluster_id,in_convokit,include,reason,side_for_trans_party,notes
-,Farmer v. Brennan,511 U.S. 825,1994-01-12,1994-06-06,,,,,,,Seed row: check
-,Bostock v. Clayton County (with R.G. & G.R. Harris Funeral Homes v. EEOC),590 U.S. 644,2019-10-08,2020-06-15,,,,,,,Seed row: check
-,United States v. Skrmetti,,2024-12-04,2025-06-18,,,no,,,,Seed row: after ConvoKit; check dates
+case_id,case_name,short_name,citation,argued,decided,convokit_case_id,cl_cluster_id,in_convokit,include,reason,side_for_trans_party,notes
+,Farmer v. Brennan,Farmer v. Brennan,511 U.S. 825,1994-01-12,1994-06-06,,,,,,,Seed row: check
+,Bostock v. Clayton County (with R.G. & G.R. Harris Funeral Homes v. EEOC),Bostock,590 U.S. 644,2019-10-08,2020-06-15,,,,,,,Seed row: check
+,United States v. Skrmetti,Skrmetti,,2024-12-04,2025-06-18,,,no,,,,Seed row: after ConvoKit; check dates

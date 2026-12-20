@@ -1,11 +1,9 @@
 # CourtListener API fields
 
-Skeleton. Cell 4.2 of local-data-processing.ipynb writes this file again from a real response (step P1-04).
+Checked 2026-12-20. Search API v4, type=o.
 
-Checked 20 Dec 2026 (documentation and one test search): REST API version 4; each request needs a token; search with type=o gives decisions (clusters) with a nested list of opinions; `highlight=on` gives a text extract with the matches; the `next` field gives the address of the next page.
+Cluster fields: absolute_url, attorney, caseName, caseNameFull, citation, citeCount, cluster_id, court, court_citation_string, court_id, court_jurisdiction, dateArgued, dateFiled, dateReargued, dateReargumentDenied, docketNumber, docket_id, judge, lexisCite, meta, neutralCite, non_participating_judge_ids, opinions, panel_ids, panel_names, posture, procedural_history, scdb_id, sibling_ids, source, status, suitNature, syllabus
 
-Cluster fields used: cluster_id, caseName, dateFiled, court_id, court_citation_string, status, judge, citation, citeCount, scdb_id, absolute_url, opinions.
+Opinion fields: author_id, cites, download_url, id, joined_by_ids, local_path, meta, ordering_key, per_curiam, sha1, snippet, type
 
-Opinion fields used: id, type, author_id, snippet.
-
-To check at P1-04: results on one page; that the nested list has only the opinions that match.
+Results on one page: 20.
