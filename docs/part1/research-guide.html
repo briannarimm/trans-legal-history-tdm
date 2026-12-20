@@ -358,16 +358,17 @@ print(len(tot), &quot;of&quot;, 3 * 77, &quot;totals&quot;)</code></pre></div>
 <p class="how">Run section 7: `Corpus(filename=download(&quot;supreme-corpus&quot;, data_dir=...))`. The notebook records the convokit version and download date in the register.</p>
 <p class="why"><b>Why:</b> The corpus has speaker type (justice or advocate), side and votes, 1955 to 2023.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 7.1</span><button class="copy" type="button">Copy</button></div><pre><code># 7.1 Download into data/raw/convokit/ and register
-import convokit
+from importlib.metadata import version as pkg_version
 from convokit import Corpus, download
+CK_VERSION = pkg_version(&quot;convokit&quot;)
 CK_DIR = RAW / &quot;convokit&quot;
 CK_DIR.mkdir(parents=True, exist_ok=True)
 corpus = Corpus(filename=download(&quot;supreme-corpus&quot;, data_dir=str(CK_DIR)))
 corpus.print_summary_stats()
-(CK_DIR / &quot;VERSION.txt&quot;).write_text(f&quot;supreme-corpus via convokit {convokit.__version__}, downloaded {TODAY}\n&quot;)
+(CK_DIR / &quot;VERSION.txt&quot;).write_text(f&quot;supreme-corpus via convokit {CK_VERSION}, downloaded {TODAY}\n&quot;)
 P._append_row(PATHS[&quot;register&quot;], P.REGISTER_COLS, {&quot;corpus&quot;: &quot;ConvoKit supreme-corpus&quot;,
     &quot;source&quot;: &quot;https://convokit.cornell.edu/documentation/supreme.html&quot;, &quot;access_date&quot;: TODAY,
-    &quot;version_or_revision&quot;: f&quot;convokit {convokit.__version__}&quot;, &quot;file_name&quot;: &quot;supreme-corpus&quot;,
+    &quot;version_or_revision&quot;: f&quot;convokit {CK_VERSION}&quot;, &quot;file_name&quot;: &quot;supreme-corpus&quot;,
     &quot;licence&quot;: &quot;see ConvoKit documentation&quot;,
     &quot;citation&quot;: &quot;Danescu-Niculescu-Mizil et al. 2012; Chang et al. 2020&quot;})</code></pre></div>
 <p class="meta"><b>Done when:</b> The corpus loads and has a row in the register. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-08'>P0-08</a></span></p>
