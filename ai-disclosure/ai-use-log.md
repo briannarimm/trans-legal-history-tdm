@@ -411,3 +411,12 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author reviewed and approved the label map and the marker dictionary, decided that the protocol and the plan are final, decided the CourtListener API route, and reviews the commit before the push.
 - **Output:** The files above. Checks: `test_part1_lib.py` passes (20 of 20). The notebooks ran on synthetic data with a simulated API. No request was made with the new code to the real API, and no real data was counted. One test search was made through a CourtListener connector to read the response fields.
 - **Status:** For review by the author. Because of the request limits, the court counts come from the CourtListener search index and not from a full-text count: the search check (step P4-01) must confirm that the queries and the label-map patterns agree.
+
+## AI-046
+
+- **Date:** 2026-12-20
+- **Tool:** Claude (Claude Fable 5.2), Anthropic, with the Claude in Chrome extension.
+- **Task:** On the request of the author, Claude made the three Part 1 datasets in the TDM Studio dataset builder through the browser of the author: `womens-studies-labels` (82,905 documents), `congress-labels` (1,683 documents) and `press-legal-v2` (104,790 documents). Claude typed the queries of the research guide, set the database and the date filter (1950-01-01 to 2026-12-31), and submitted each dataset. For `press-legal-v2`, Claude put the publication titles in the query with `PUBID()` (the 106 ProQuest IDs in `docs/publication-sources.csv`) and did not use the title picker. Claude recorded the queries and counts in `docs/part1/datasets.md`.
+- **Human role:** The author asked for the datasets and decided the queries, the sources and the dataset names.
+- **Output:** Three datasets in TDM Studio; `docs/part1/datasets.md` (not committed).
+- **Status:** For review by the author. Claude did not read or export document text. The `congress-labels` results showed only Congressional hearings. The `PUBID()` title list was tested with one title only.
