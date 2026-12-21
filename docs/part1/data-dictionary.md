@@ -6,7 +6,7 @@ Complete at step P3-07. All files are in data/processed/part1/ (git-ignored) unl
 
 | Column | Meaning |
 | --- | --- |
-| institution | press_core, press_queer, periodicals, scholarly, congress, agencies, federal_courts, state_courts, scotus_opinions, scotus_oral, state_bills |
+| institution | press_core, press_queer, periodicals, scholarly, congress, agencies, federal_courts, state_courts, scotus_opinions, scotus_oral, state_bills (titles), state_bill_texts |
 | subgroup | Opinion group (lead, concurrence, dissent), speaker type (J, A), bill status, publication group or content type |
 | year | Year of the document (opinion: date filed; bill: session year) |
 | item | label_id or marker_id from the word lists |
@@ -33,8 +33,12 @@ Complete at step P3-07. All files are in data/processed/part1/ (git-ignored) unl
 | cl_source_check.csv | section 6.4 | For each label: decisions found by the two sources, by the API only and by COLD Cases only, in the period that the two sources cover |
 | cl_search_check.csv | section 15.3 | Sample API opinions: search result against the label-map pattern on the full text, for each in-scope label |
 | cl_label_counts.csv | section 6 | Long counts for the courts by year, court group, opinion group and status |
-| scotus_oral_hits.csv, scotus_oral_totals.csv | sections 8, 10 | Utterances with hits; totals by year and speaker type |
+| scotus_oral_hits.csv, scotus_oral_totals.csv | sections 8, 10 | Utterances with hits (source = ConvoKit or Court website); ConvoKit totals by year and speaker type |
+| scotus_transcript_totals.csv | section 10 | Turns and words by speaker type for each Court website transcript |
+| scotus_candidates_opinions.csv, scotus_candidates_oral.csv | section 9 | Candidate cases for the Supreme Court case list |
 | tlt_label_counts.csv | section 11 | State bill titles: counts by state, year, status |
+| tlt_text_hits.csv, tlt_text_label_counts.csv | section 11.2 | Bill texts: one row for each bill with a text file; counts by state, year, status |
+| data/raw/tlt/tlt-bills.csv | author's file of 21 Dec 2026 | Bill list for section 11: state, year, bill_number, title, category, status (Passed or Vetoed), source_url, collected_date, notes, outcome, became_law, session, pdf_file, pdf_version. Not in the repository |
 | judge_party.csv, judge_party_coverage.csv | section 18 | Appointing party for each hit opinion; coverage table |
 | tdm-exports/counts_<dataset>.csv | data-collection.ipynb section 6 | ProQuest counts (no GOID, no text) |
 | tdm-exports/link_counts.csv | data-collection.ipynb section 9 | Press articles that name or quote each case, by year |

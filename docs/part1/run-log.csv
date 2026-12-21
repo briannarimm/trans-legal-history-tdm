@@ -1,1 +1,6 @@
 run_id,date,notebook_or_script,section,git_commit,env,inputs,outputs,label_map_version,marker_version,notes
+P1-07-cl,2026-12-21T13:13,local-data-processing.ipynb,6,571aba2,local,COLD Cases 5d8d0d8457; CourtListener API cache (filed from 2022-12-01); courtlistener-queries.csv,cold_hits.csv; api_hits.csv; cl_hits.csv; cl_contexts.csv; cl_label_counts.csv,1.0,1.0,COLD to 2023-11; API from 2022-12-01 for decisions not in COLD
+P1-09-oral,2026-12-21T13:24,local-data-processing.ipynb,8,571aba2,local,ConvoKit supreme-corpus,scotus_oral_hits.csv; scotus_oral_totals.csv,1.0,1.0,
+P1-07-cl,2026-12-21T14:00,local-data-processing.ipynb,6,571aba2,local,COLD Cases 5d8d0d8457; CourtListener API cache (filed from 2022-12-01); courtlistener-queries.csv,cold_hits.csv; api_hits.csv; cl_hits.csv; cl_contexts.csv; cl_label_counts.csv,1.0,1.0,COLD to 2023-11; API from 2022-12-01 for decisions not in COLD
+P1-09-oral,2026-12-21T14:02,local-data-processing.ipynb,8,571aba2,local,ConvoKit supreme-corpus,scotus_oral_hits.csv; scotus_oral_totals.csv,1.0,1.0,
+P1-11-transcripts,2026-12-21T14:02,local-data-processing.ipynb,10,571aba2,local,21-476_k43e.pdf; 23-477_hgdj.pdf; 24-539_omq2.pdf; 24-43_nmdk.pdf,scotus_oral_hits.csv; scotus_transcript_totals.csv,1.0,1.0,

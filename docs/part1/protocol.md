@@ -1,6 +1,6 @@
 # Part 1 protocol: law of the label (data mining)
 
-Version: 1.1 FINAL (21 Dec 2026; version 1.0 of 20 Dec 2026 was frozen at tracker step P0-02, before the collection of new data). Each later change gets a new version number and a row in the change log at the end, with the date and the reason.
+Version: 1.3 FINAL (21 Dec 2026; version 1.0 of 20 Dec 2026 was frozen at tracker step P0-02, before the collection of new data). Each later change gets a new version number and a row in the change log at the end, with the date and the reason.
 
 ## 1. Research questions
 
@@ -40,8 +40,8 @@ Fixed end date for all corpora: 31 Dec 2026. Counts for the year 2026 that are m
 | Congress; agencies (Federal Register, CFR) | congress-labels (ProQuest Congressional) | TDM Studio |
 | Feminist and queer periodicals; scholarly journals | womens-studies-labels (ProQuest One Women's Studies) | TDM Studio |
 | Federal and state courts; Supreme Court opinions | COLD Cases (Harvard Library Innovation Lab export of the CourtListener opinions; full text to about early 2024). CourtListener REST API (version 4) for the opinions that COLD Cases does not have. CourtListener bulk files for judges and courts | Local |
-| Supreme Court oral argument | ConvoKit supreme-corpus (1955 to 2023), Court website transcripts after 2023 | Local |
-| State bills | Trans Legislation Tracker bill list (titles only) | Local |
+| Supreme Court oral argument | ConvoKit supreme-corpus (1955 to 2019 terms), Court website transcripts for later terms | Local |
+| State bills | Trans Legislation Tracker bill list, 2022 to 2026, bills that passed or were vetoed. Two series: bill titles (all bills in the list) and bill texts (the bills with a text file) | Local |
 
 Main court set: published opinions (precedential_status = Published). All opinions: robustness check only.
 
@@ -107,3 +107,5 @@ Totals for the rate check: the number of published decisions by year for three c
 | 2026-12-16 | 1.0 draft | First draft. H6 is the lead hypothesis. | Choice of 16 Dec 2026 (P0-01). |
 | 2026-12-20 | 1.0 final | Protocol final. Label map frozen and marker dictionary final (both 1.0, no pattern changed). Court opinions come directly from the CourtListener API, not from a copy on another site: section 4.1 added (search-index counts, same-opinion rule for markers, search check, author-ID join for judge party). Note on the partial year 2026. | Author's decisions of 20 Dec 2026, before the collection of new data. The API request limits make a full-text download not possible. |
 | 2026-12-21 | 1.1 final | Court opinions: COLD Cases is the first source (full-text count with the label-map patterns, to its last full month). The CourtListener API is the second source, only for decisions that COLD Cases does not have. Section 4.1 changed; source check added; totals from COLD Cases for the years that it covers. No pattern, label or query was changed. | Author's decision of 21 Dec 2026. On 20 Dec the API limits (125 requests each day) stopped the collection after 3 of 39 queries. COLD Cases has no request limit and permits a full-text count. No court count was used in an analysis before this change. |
+| 2026-12-21 | 1.2 final | Oral argument: the ConvoKit corpus ends with the 2019 term (not 2023). Transcripts from the Court website are used for the included cases of later terms. No rule, pattern, label or query changed. | The downloaded corpus (21 Dec 2026) has the terms 1955 to 2019. |
+| 2026-12-21 | 1.3 final | State bills: a second series counts the full text of each bill that has a text file, beside the title series. The two series are reported separately (institutions `state_bills` and `state_bill_texts`), and each test with state bills runs on the two. The list covers 2022 to 2026 and only bills that passed or were vetoed. No pattern, label or query changed. | Author's decision of 21 Dec 2026. A test showed an in-scope label in 44 of 414 titles and in 165 of 278 bill texts: the title is a weak measure of the language of a bill. No state bill count was used in an analysis before this change. |

@@ -4,7 +4,7 @@ Status on 20 Dec 2026: phase 0 is complete up to step P0-07. The next step is P0
 
 | File | Purpose | Step | Status |
 | --- | --- | --- | --- |
-| protocol.md | Questions, hypotheses, measures, decision rules, change log | P0-02 | Final 1.1 (21 Dec 2026) |
+| protocol.md | Questions, hypotheses, measures, decision rules, change log | P0-02 | Final 1.3 (21 Dec 2026) |
 | label-map.csv | Label patterns | P0-06 | Frozen 1.0 |
 | marker-dictionary.csv | Marker patterns | P0-07 | Final 1.0 |
 | courtlistener-queries.csv | One CourtListener search query for each label and marker (for the opinions that COLD Cases does not have) | P1-06 | 1.0 |
@@ -15,7 +15,7 @@ Status on 20 Dec 2026: phase 0 is complete up to step P0-07. The next step is P0
 | proquest-totals.csv | Total documents by source group and year (rate check) | P2-07 | Skeleton |
 | notebook-tags.md | XML tags found in each ProQuest dataset | P2-04 | Skeleton |
 | courtlistener-api-fields.md | Fields of the COLD Cases rows and of the CourtListener API responses | P1-04 | The notebook fills it (cell 4.3) |
-| scotus-trans-cases.csv | Supreme Court cases on the subject | P1-10 | 3 seed rows |
+| scotus-trans-cases.csv | Supreme Court cases on the subject | P1-10 | 33 cases decided by the author on 21 Dec 2026 (7 included) |
 | first-use.csv | First confirmed use of each label in each corpus | P3-04, P6-02 | Skeleton |
 | recall-notes.md | Recall checks and missed variants | P4-03 | Skeleton |
 | precision.csv | Precision, interval and decision (made by the notebook) | P4-06 | Not made yet |

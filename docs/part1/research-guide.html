@@ -42,10 +42,10 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}.done-note{color:v
 <input type="file" id="file" accept=".json" hidden><span class="total" id="total"></span></header>
 <div class="wrap"><nav><ul>
 <li><a href="#start">How to use this guide</a></li><li><a href="#queries">Dataset queries</a></li><li><a href="#setup">Local Jupyter setup</a></li>
-<li><a href='#ph0'>0. Setup and records</a> <span class='pcount' data-phase='0'></span><ul><li><a href='#P0-01' data-step='P0-01'><span class='dot'></span>P0-01 Choose the lead question</a></li><li><a href='#P0-02' data-step='P0-02'><span class='dot'></span>P0-02 Write and freeze the protocol</a></li><li><a href='#P0-03' data-step='P0-03'><span class='dot'></span>P0-03 Make the folder structure</a></li><li><a href='#P0-04' data-step='P0-04'><span class='dot'></span>P0-04 Start the corpus register</a></li><li><a href='#P0-05' data-step='P0-05'><span class='dot'></span>P0-05 Start the run log</a></li><li><a href='#P0-06' data-step='P0-06'><span class='dot'></span>P0-06 Freeze label map 1.0</a></li><li><a href='#P0-07' data-step='P0-07'><span class='dot'></span>P0-07 Write marker dictionary 1.0</a></li><li><a href='#P0-08' data-step='P0-08'><span class='dot'></span>P0-08 Set up the local Jupyter environment</a></li><li><a href='#P0-09' data-step='P0-09'><span class='dot'></span>P0-09 Keep the AI-use log</a></li></ul></li><li><a href='#ph1'>1. Open corpora (local)</a> <span class='pcount' data-phase='1'></span><ul><li><a href='#P1-01' data-step='P1-01'><span class='dot'></span>P1-01 Get a CourtListener API token and set the limits</a></li><li><a href='#P1-02' data-step='P1-02'><span class='dot'></span>P1-02 Download the CourtListener judge and court files</a></li><li><a href='#P1-03' data-step='P1-03'><span class='dot'></span>P1-03 Checksum and register the files</a></li><li><a href='#P1-04' data-step='P1-04'><span class='dot'></span>P1-04 Test one API query and record the fields</a></li><li><a href='#P1-05' data-step='P1-05'><span class='dot'></span>P1-05 Test the count function</a></li><li><a href='#P1-06' data-step='P1-06'><span class='dot'></span>P1-06 Collect the label and marker hits through the API</a></li><li><a href='#P1-07' data-step='P1-07'><span class='dot'></span>P1-07 Build and aggregate the court counts</a></li><li><a href='#P1-08' data-step='P1-08'><span class='dot'></span>P1-08 Download the ConvoKit corpus</a></li><li><a href='#P1-09' data-step='P1-09'><span class='dot'></span>P1-09 Count labels in oral arguments</a></li><li><a href='#P1-10' data-step='P1-10'><span class='dot'></span>P1-10 Make the Supreme Court trans case list</a></li><li><a href='#P1-11' data-step='P1-11'><span class='dot'></span>P1-11 Add oral arguments after 2023</a></li><li><a href='#P1-12' data-step='P1-12'><span class='dot'></span>P1-12 Ask the Trans Legislation Tracker for a data file</a></li><li><a href='#P1-13' data-step='P1-13'><span class='dot'></span>P1-13 Collect the state bill list</a></li></ul></li><li><a href='#ph2'>2. ProQuest datasets (TDM Studio)</a> <span class='pcount' data-phase='2'></span><ul><li><a href='#P2-01' data-step='P2-01'><span class='dot'></span>P2-01 Rebuild the press dataset</a></li><li><a href='#P2-02' data-step='P2-02'><span class='dot'></span>P2-02 Build the Congressional and regulatory dataset</a></li><li><a href='#P2-03' data-step='P2-03'><span class='dot'></span>P2-03 Build the Women&#x27;s Studies dataset</a></li><li><a href='#P2-04' data-step='P2-04'><span class='dot'></span>P2-04 Inspect the XML of each new dataset</a></li><li><a href='#P2-05' data-step='P2-05'><span class='dot'></span>P2-05 Test the speaker split in hearings</a></li><li><a href='#P2-06' data-step='P2-06'><span class='dot'></span>P2-06 Check for duplicates between datasets</a></li><li><a href='#P2-07' data-step='P2-07'><span class='dot'></span>P2-07 Record total documents for each year</a></li></ul></li><li><a href='#ph3'>3. Counts in TDM Studio</a> <span class='pcount' data-phase='3'></span><ul><li><a href='#P3-01' data-step='P3-01'><span class='dot'></span>P3-01 Load the count code in the Workbench</a></li><li><a href='#P3-02' data-step='P3-02'><span class='dot'></span>P3-02 Count the press dataset and check against the old table</a></li><li><a href='#P3-03' data-step='P3-03'><span class='dot'></span>P3-03 Count the Congressional and Women&#x27;s Studies datasets</a></li><li><a href='#P3-04' data-step='P3-04'><span class='dot'></span>P3-04 Find the first use of each label</a></li><li><a href='#P3-05' data-step='P3-05'><span class='dot'></span>P3-05 Count the document links</a></li><li><a href='#P3-06' data-step='P3-06'><span class='dot'></span>P3-06 Export the count tables</a></li><li><a href='#P3-07' data-step='P3-07'><span class='dot'></span>P3-07 Build the master table</a></li></ul></li><li><a href='#ph4'>4. Term validation</a> <span class='pcount' data-phase='4'></span><ul><li><a href='#P4-01' data-step='P4-01'><span class='dot'></span>P4-01 Draw the precision samples and run the search check</a></li><li><a href='#P4-02' data-step='P4-02'><span class='dot'></span>P4-02 Code the precision samples</a></li><li><a href='#P4-03' data-step='P4-03'><span class='dot'></span>P4-03 Check recall</a></li><li><a href='#P4-04' data-step='P4-04'><span class='dot'></span>P4-04 Check OCR quality</a></li><li><a href='#P4-05' data-step='P4-05'><span class='dot'></span>P4-05 Validate the markers</a></li><li><a href='#P4-06' data-step='P4-06'><span class='dot'></span>P4-06 Apply the decision rule</a></li><li><a href='#P4-07' data-step='P4-07'><span class='dot'></span>P4-07 Release label map 1.1 and count again</a></li></ul></li><li><a href='#ph5'>5. Position data</a> <span class='pcount' data-phase='5'></span><ul><li><a href='#P5-01' data-step='P5-01'><span class='dot'></span>P5-01 Make the justice party table</a></li><li><a href='#P5-02' data-step='P5-02'><span class='dot'></span>P5-02 Code the direction of each Supreme Court case</a></li><li><a href='#P5-03' data-step='P5-03'><span class='dot'></span>P5-03 Add judge party for lower courts</a></li><li><a href='#P5-04' data-step='P5-04'><span class='dot'></span>P5-04 Write the law-direction coding rule</a></li><li><a href='#P5-05' data-step='P5-05'><span class='dot'></span>P5-05 Code the federal bills and rules</a></li><li><a href='#P5-06' data-step='P5-06'><span class='dot'></span>P5-06 Repeat-code 20% of the codes</a></li><li><a href='#P5-07' data-step='P5-07'><span class='dot'></span>P5-07 Check the rule on Tracker bills</a></li></ul></li><li><a href='#ph6'>6. Analysis</a> <span class='pcount' data-phase='6'></span><ul><li><a href='#P6-01' data-step='P6-01'><span class='dot'></span>P6-01 Make the descriptive charts</a></li><li><a href='#P6-02' data-step='P6-02'><span class='dot'></span>P6-02 Build the first-use table</a></li><li><a href='#P6-03' data-step='P6-03'><span class='dot'></span>P6-03 Calculate the crossover years</a></li><li><a href='#P6-04' data-step='P6-04'><span class='dot'></span>P6-04 Fit the adoption midpoints</a></li><li><a href='#P6-05' data-step='P6-05'><span class='dot'></span>P6-05 Run the lead-lag tests</a></li><li><a href='#P6-06' data-step='P6-06'><span class='dot'></span>P6-06 Test the turnover (H5)</a></li><li><a href='#P6-07' data-step='P6-07'><span class='dot'></span>P6-07 Run the register splits</a></li><li><a href='#P6-08' data-step='P6-08'><span class='dot'></span>P6-08 Run the position tests (H6)</a></li><li><a href='#P6-09' data-step='P6-09'><span class='dot'></span>P6-09 Summarize the document links</a></li><li><a href='#P6-10' data-step='P6-10'><span class='dot'></span>P6-10 Run the robustness checks</a></li><li><a href='#P6-11' data-step='P6-11'><span class='dot'></span>P6-11 Check the common cause</a></li><li><a href='#P6-12' data-step='P6-12'><span class='dot'></span>P6-12 Write the number-check file</a></li></ul></li></ul></nav>
+<li><a href='#ph0'>0. Setup and records</a> <span class='pcount' data-phase='0'></span><ul><li><a href='#P0-01' data-step='P0-01'><span class='dot'></span>P0-01 Choose the lead question</a></li><li><a href='#P0-02' data-step='P0-02'><span class='dot'></span>P0-02 Write and freeze the protocol</a></li><li><a href='#P0-03' data-step='P0-03'><span class='dot'></span>P0-03 Make the folder structure</a></li><li><a href='#P0-04' data-step='P0-04'><span class='dot'></span>P0-04 Start the corpus register</a></li><li><a href='#P0-05' data-step='P0-05'><span class='dot'></span>P0-05 Start the run log</a></li><li><a href='#P0-06' data-step='P0-06'><span class='dot'></span>P0-06 Freeze label map 1.0</a></li><li><a href='#P0-07' data-step='P0-07'><span class='dot'></span>P0-07 Write marker dictionary 1.0</a></li><li><a href='#P0-08' data-step='P0-08'><span class='dot'></span>P0-08 Set up the local Jupyter environment</a></li><li><a href='#P0-09' data-step='P0-09'><span class='dot'></span>P0-09 Keep the AI-use log</a></li></ul></li><li><a href='#ph1'>1. Open corpora (local)</a> <span class='pcount' data-phase='1'></span><ul><li><a href='#P1-01' data-step='P1-01'><span class='dot'></span>P1-01 Set up the two court sources: COLD Cases and the CourtListener API token</a></li><li><a href='#P1-02' data-step='P1-02'><span class='dot'></span>P1-02 Download the CourtListener judge and court files</a></li><li><a href='#P1-03' data-step='P1-03'><span class='dot'></span>P1-03 Checksum and register the files</a></li><li><a href='#P1-04' data-step='P1-04'><span class='dot'></span>P1-04 Test the two court sources and record the fields</a></li><li><a href='#P1-05' data-step='P1-05'><span class='dot'></span>P1-05 Test the count function</a></li><li><a href='#P1-06' data-step='P1-06'><span class='dot'></span>P1-06 Collect the label and marker hits: COLD Cases scan, then the API</a></li><li><a href='#P1-07' data-step='P1-07'><span class='dot'></span>P1-07 Build and aggregate the court counts</a></li><li><a href='#P1-08' data-step='P1-08'><span class='dot'></span>P1-08 Download the ConvoKit corpus</a></li><li><a href='#P1-09' data-step='P1-09'><span class='dot'></span>P1-09 Count labels in oral arguments</a></li><li><a href='#P1-10' data-step='P1-10'><span class='dot'></span>P1-10 Make the Supreme Court trans case list</a></li><li><a href='#P1-11' data-step='P1-11'><span class='dot'></span>P1-11 Add oral arguments after the 2019 term</a></li><li><a href='#P1-12' data-step='P1-12'><span class='dot'></span>P1-12 Ask the Trans Legislation Tracker for a data file</a></li><li><a href='#P1-13' data-step='P1-13'><span class='dot'></span>P1-13 Collect the state bill list</a></li></ul></li><li><a href='#ph2'>2. ProQuest datasets (TDM Studio)</a> <span class='pcount' data-phase='2'></span><ul><li><a href='#P2-01' data-step='P2-01'><span class='dot'></span>P2-01 Rebuild the press dataset</a></li><li><a href='#P2-02' data-step='P2-02'><span class='dot'></span>P2-02 Build the Congressional and regulatory dataset</a></li><li><a href='#P2-03' data-step='P2-03'><span class='dot'></span>P2-03 Build the Women&#x27;s Studies dataset</a></li><li><a href='#P2-04' data-step='P2-04'><span class='dot'></span>P2-04 Inspect the XML of each new dataset</a></li><li><a href='#P2-05' data-step='P2-05'><span class='dot'></span>P2-05 Test the speaker split in hearings</a></li><li><a href='#P2-06' data-step='P2-06'><span class='dot'></span>P2-06 Check for duplicates between datasets</a></li><li><a href='#P2-07' data-step='P2-07'><span class='dot'></span>P2-07 Record total documents for each year</a></li></ul></li><li><a href='#ph3'>3. Counts in TDM Studio</a> <span class='pcount' data-phase='3'></span><ul><li><a href='#P3-01' data-step='P3-01'><span class='dot'></span>P3-01 Load the count code in the Workbench</a></li><li><a href='#P3-02' data-step='P3-02'><span class='dot'></span>P3-02 Count the press dataset and check against the old table</a></li><li><a href='#P3-03' data-step='P3-03'><span class='dot'></span>P3-03 Count the Congressional and Women&#x27;s Studies datasets</a></li><li><a href='#P3-04' data-step='P3-04'><span class='dot'></span>P3-04 Find the first use of each label</a></li><li><a href='#P3-05' data-step='P3-05'><span class='dot'></span>P3-05 Count the document links</a></li><li><a href='#P3-06' data-step='P3-06'><span class='dot'></span>P3-06 Export the count tables</a></li><li><a href='#P3-07' data-step='P3-07'><span class='dot'></span>P3-07 Build the master table</a></li></ul></li><li><a href='#ph4'>4. Term validation</a> <span class='pcount' data-phase='4'></span><ul><li><a href='#P4-01' data-step='P4-01'><span class='dot'></span>P4-01 Draw the precision samples and run the source checks</a></li><li><a href='#P4-02' data-step='P4-02'><span class='dot'></span>P4-02 Code the precision samples</a></li><li><a href='#P4-03' data-step='P4-03'><span class='dot'></span>P4-03 Check recall</a></li><li><a href='#P4-04' data-step='P4-04'><span class='dot'></span>P4-04 Check OCR quality</a></li><li><a href='#P4-05' data-step='P4-05'><span class='dot'></span>P4-05 Validate the markers</a></li><li><a href='#P4-06' data-step='P4-06'><span class='dot'></span>P4-06 Apply the decision rule</a></li><li><a href='#P4-07' data-step='P4-07'><span class='dot'></span>P4-07 Release label map 1.1 and count again</a></li></ul></li><li><a href='#ph5'>5. Position data</a> <span class='pcount' data-phase='5'></span><ul><li><a href='#P5-01' data-step='P5-01'><span class='dot'></span>P5-01 Make the justice party table</a></li><li><a href='#P5-02' data-step='P5-02'><span class='dot'></span>P5-02 Code the direction of each Supreme Court case</a></li><li><a href='#P5-03' data-step='P5-03'><span class='dot'></span>P5-03 Add judge party for lower courts</a></li><li><a href='#P5-04' data-step='P5-04'><span class='dot'></span>P5-04 Write the law-direction coding rule</a></li><li><a href='#P5-05' data-step='P5-05'><span class='dot'></span>P5-05 Code the federal bills and rules</a></li><li><a href='#P5-06' data-step='P5-06'><span class='dot'></span>P5-06 Repeat-code 20% of the codes</a></li><li><a href='#P5-07' data-step='P5-07'><span class='dot'></span>P5-07 Check the rule on Tracker bills</a></li></ul></li><li><a href='#ph6'>6. Analysis</a> <span class='pcount' data-phase='6'></span><ul><li><a href='#P6-01' data-step='P6-01'><span class='dot'></span>P6-01 Make the descriptive charts</a></li><li><a href='#P6-02' data-step='P6-02'><span class='dot'></span>P6-02 Build the first-use table</a></li><li><a href='#P6-03' data-step='P6-03'><span class='dot'></span>P6-03 Calculate the crossover years</a></li><li><a href='#P6-04' data-step='P6-04'><span class='dot'></span>P6-04 Fit the adoption midpoints</a></li><li><a href='#P6-05' data-step='P6-05'><span class='dot'></span>P6-05 Run the lead-lag tests</a></li><li><a href='#P6-06' data-step='P6-06'><span class='dot'></span>P6-06 Test the turnover (H5)</a></li><li><a href='#P6-07' data-step='P6-07'><span class='dot'></span>P6-07 Run the register splits</a></li><li><a href='#P6-08' data-step='P6-08'><span class='dot'></span>P6-08 Run the position tests (H6)</a></li><li><a href='#P6-09' data-step='P6-09'><span class='dot'></span>P6-09 Summarize the document links</a></li><li><a href='#P6-10' data-step='P6-10'><span class='dot'></span>P6-10 Run the robustness checks</a></li><li><a href='#P6-11' data-step='P6-11'><span class='dot'></span>P6-11 Check the common cause</a></li><li><a href='#P6-12' data-step='P6-12'><span class='dot'></span>P6-12 Write the number-check file</a></li></ul></li></ul></nav>
 <main>
 <section class="phase" id="start"><h2>How to use this guide</h2>
-<p>Version of 21 Dec 2026. Steps P0-01 to P0-08 and P1-02 are done. The three ProQuest datasets were submitted on 20 Dec 2026. <b>Next: install the two new packages and run cells 2.2 and 4.1 (steps <a href='#P1-01'>P1-01</a> and <a href='#P1-04'>P1-04</a>).</b> Court opinions come from COLD Cases (full text, to about early 2024); the CourtListener API gives only the decisions that COLD Cases does not have (protocol 1.1). Step IDs are the same as in the <a href="https://claude.ai/artifact/JKJPQx1U5m8FUGhxegDRra">article tracker</a>; the <a href="https://claude.ai/artifact/NsTo7ahruj3V9YEGcchMnz">Part 1 prospectus</a> gives the design. Check marks are saved in this browser only (use Export progress to keep a copy). Update the status in the tracker when a step is done.</p>
+<p>Version of 21 Dec 2026 (afternoon). Done: P0-01 to P0-08, P1-01, P1-02, P1-04, P1-08 and P1-09. The COLD Cases scan is complete (8,362,176 decisions, 3,326 opinions with a label, last full month 2023-11). The API part has 1 of 39 queries. The Supreme Court case list has the decisions of the author of 21 Dec 2026 (7 cases included). <b>Next: run cell 10.1 (four transcripts, step <a href='#P1-11'>P1-11</a>) and cells 11.1 and 11.2 (state bill list, step <a href='#P1-13'>P1-13</a>), then cell 5.3 again on each day until cell 5.4 shows 39 of 39 (step <a href='#P1-06'>P1-06</a>), then sections 6 and 9 again.</b> Court opinions come from COLD Cases (full text, to November 2023); the CourtListener API gives only the decisions that COLD Cases does not have (protocol 1.3). Step IDs are the same as in the <a href="https://claude.ai/artifact/JKJPQx1U5m8FUGhxegDRra">article tracker</a>; the <a href="https://claude.ai/artifact/NsTo7ahruj3V9YEGcchMnz">Part 1 prospectus</a> gives the design. Check marks are saved in this browser only (use Export progress to keep a copy). Update the status in the tracker when a step is done.</p>
 <div class="rules"><b>Rules for every step</b><ul>
 <li>Text, titles and GOIDs from ProQuest stay in the Workbench. Only count files leave it, after the export check (data-collection.ipynb section 10).</li>
 <li>Never change a file in <code>data/raw/</code>. A new run goes to a new output; never overwrite a run.</li>
@@ -135,10 +135,10 @@ jupyter lab notebooks/part1/</code></pre><p class="boxnote">Choose the kernel "P
 <details class="step" id="P0-02" data-phase="0" data-where="Desk" data-status="Done" open>
 <summary><input type="checkbox" class="main" aria-label="P0-02 done"><span class="sid">P0-02</span><span class="stitle">Write and freeze the protocol</span><span class="where w-Desk">Desk</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
-<p class="how">docs/part1/protocol.md is final (version 1.0, 20 Dec 2026). It has the research questions, hypotheses H1 to H6 (H6 leads), labels in scope, corpora, measures, decision rules and the fixed end date (31 Dec 2026). Section 4.1 has the rules for court opinions through the CourtListener API. Each later change gets a new version number and a row in the change log at the end of the file.</p>
+<p class="how">docs/part1/protocol.md is final (version 1.3, 21 Dec 2026). It has the research questions, hypotheses H1 to H6 (H6 leads), labels in scope, corpora, measures, decision rules and the fixed end date (31 Dec 2026). Section 4.1 has the rules for court opinions: COLD Cases first, then the CourtListener API for the decisions that COLD Cases does not have. Each later change gets a new version number and a row in the change log at the end of the file.</p>
 <p class="why"><b>Why:</b> A dated protocol shows that the hypotheses and rules came before the results.</p>
 <p class='done-note'>Done 20 Dec 2026: <code>docs/part1/protocol.md</code> is final, version 1.0. A later change needs a new version number and a row in the change log (section 8).</p>
-<p class="meta"><b>Done when:</b> protocol.md version 1.0 is committed with a date. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-01'>P0-01</a></span></p>
+<p class="meta"><b>Done when:</b> protocol.md is committed with a date. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-01'>P0-01</a></span></p>
 </div></details>
 <details class="step" id="P0-03" data-phase="0" data-where="Local" data-status="Done" open>
 <summary><input type="checkbox" class="main" aria-label="P0-03 done"><span class="sid">P0-03</span><span class="stitle">Make the folder structure</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
@@ -197,8 +197,8 @@ show_register()</code></pre></div>
 <p class='done-note'>Done 20 Dec 2026: marker dictionary 1.0 is final. Markers with status = candidate are tested in P4-05 before use. In court opinions a marker counts when the marker phrase and an in-scope label are in the same opinion (protocol 4.1).</p>
 <p class="meta"><b>Done when:</b> marker-dictionary.csv version 1.0 is committed. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-02'>P0-02</a></span></p>
 </div></details>
-<details class="step" id="P0-08" data-phase="0" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P0-08 done"><span class="sid">P0-08</span><span class="stitle">Set up the local Jupyter environment</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P0-08" data-phase="0" data-where="Local" data-status="Done" open>
+<summary><input type="checkbox" class="main" aria-label="P0-08 done"><span class="sid">P0-08</span><span class="stitle">Set up the local Jupyter environment</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
 <p class="how">Follow the research guide section &quot;Local Jupyter setup&quot;: check the Python version and pip list in the Workbench, make a conda environment with the same Python, install scripts/part1/requirements.txt, and open notebooks/part1/. Run the first cell of each notebook: it detects TDM or local and sets the folders.</p>
 <p class="why"><b>Why:</b> The two notebooks must run in TDM Studio and on the Mac with the same code. Fixed package versions make the results repeatable.</p>
@@ -213,11 +213,11 @@ show_register()</code></pre></div>
 <p>Entries AI-039 to AI-047 are in <code>ai-disclosure/ai-use-log.md</code>. Add one entry on each day of AI use.</p>
 <p class="meta"><b>Done when:</b> Continuous. Mark Done at submission. <span class="deps"><b>Needs:</b> none</span></p>
 </div></details></section><section class='phase' id='ph1'><h2>1. Open corpora (local) <span class='pbar'><span data-bar='1'></span></span></h2>
-<details class="step" id="P1-01" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-01 done"><span class="sid">P1-01</span><span class="stitle">Get a CourtListener API token and set the limits</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-01" data-phase="1" data-where="Local" data-status="Done" open>
+<summary><input type="checkbox" class="main" aria-label="P1-01 done"><span class="sid">P1-01</span><span class="stitle">Set up the two court sources: COLD Cases and the CourtListener API token</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
-<p class="how">Make an account on courtlistener.com. Open Profile, then API, and copy the token. Put it in the file ~/.courtlistener_token (one line) or in the variable COURTLISTENER_TOKEN. Never put the token in the repo or in a notebook cell. Run local-data-processing.ipynb section 2. Set LIMITS to the request limits of your account.</p>
-<p class="why"><b>Why:</b> Court opinions come directly from the CourtListener API. Each request needs a token. The limits of the account (free account on 20 Dec 2026: 5 each minute, 50 each hour, 125 each day) control how long the collection takes.</p>
+<p class="how">COLD Cases needs no account: install pyarrow and huggingface_hub (requirements.txt). For the API, make an account on courtlistener.com, open Profile, then API, and copy the token. Put it in the file ~/.courtlistener_token (one line) or in the variable COURTLISTENER_TOKEN. Never put the token in the repo or in a notebook cell. Run local-data-processing.ipynb section 2: cell 2.1 (API client and limits) and cell 2.2 (COLD Cases revision and file list).</p>
+<p class="why"><b>Why:</b> COLD Cases gives the full text of the opinions to about early 2024 with no request limit. The API is necessary only for the decisions that COLD Cases does not have. Its limits (free account on 20 Dec 2026: 5 each minute, 50 each hour, 125 each day) control how long that part takes.</p>
 <p><b>Two sources.</b> COLD Cases (Hugging Face dataset <code>harvard-lil/cold-cases</code>) gives the full text of the opinions to about early 2024, with no account and no request limit. The CourtListener API gives only what COLD Cases does not have.</p><ul class='todo'><li><label><input type='checkbox' class='sub'> <span>COLD Cases: install the two new packages (box below), then run cell 2.2. It checks the first filter, pins the dataset revision and lists the files.</span></label></li><li><label><input type='checkbox' class='sub'> <span>API: make an account on courtlistener.com. Open Profile, then API. Copy the token.</span></label></li><li><label><input type='checkbox' class='sub'> <span>Save the token outside the repo (box below). Never paste it into a notebook cell.</span></label></li><li><label><input type='checkbox' class='sub'> <span>Find the request limits of your account on the same page and set <code>LIMITS</code> in cell 2.1.</span></label></li><li><label><input type='checkbox' class='sub'> <span>Run cell 2.1.</span></label></li></ul><div class="box shell"><div class="boxhead"><span class="lang">Terminal</span><span class="btitle">Install the packages for COLD Cases (terminal)</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/Documents/Programming/trans-legal-history-tdm
 conda activate part1
 pip install -r scripts/part1/requirements.txt</code></pre><p class="boxnote">Adds pyarrow and huggingface_hub. Restart the notebook kernel after the install.</p></div><div class="box shell"><div class="boxhead"><span class="lang">Terminal</span><span class="btitle">Save the token (terminal; paste the token, press Return, then Ctrl-D)</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; ~/.courtlistener_token
@@ -234,13 +234,13 @@ assert not bad, &quot;The first filter in cold_cases.py does not cover the label
 COLD_CK = PATHS[&quot;checkpoints&quot;] / &quot;cold&quot;
 COLD_REV, COLD_FILES = cold_cases.revision_and_files(COLD_CK)
 print(&quot;COLD revision&quot;, COLD_REV, &quot;|&quot;, len(COLD_FILES), &quot;parquet files | status:&quot;, cold_cases.status())</code></pre></div><p><b>Request budget (API part only).</b> A free account had these limits on 20 Dec 2026: 5 requests each minute, 50 each hour, 125 each day. One request gives one page of search results. <code>cl_api.py</code> saves each page in <code>data/raw/courtlistener/api-cache/</code>, never asks for the same page two times, waits for the minute limit and stops at the hour or day limit. The API part covers only the opinions filed after the last COLD Cases months, thus it needs far fewer requests than a collection of all years. Other uses of your account (the website API, a connector) use the same limits.</p>
-<p class="meta"><b>Done when:</b> Cell 2.1 prints the number of queries and the request budget. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-08'>P0-08</a></span></p>
+<p class="meta"><b>Done when:</b> Cell 2.1 prints the number of queries and the request budget. Cell 2.2 prints the COLD Cases revision and the number of files. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-08'>P0-08</a></span></p>
 </div></details>
-<details class="step" id="P1-02" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-02 done"><span class="sid">P1-02</span><span class="stitle">Download the CourtListener judge and court files</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-02" data-phase="1" data-where="Local" data-status="Done" open>
+<summary><input type="checkbox" class="main" aria-label="P1-02 done"><span class="sid">P1-02</span><span class="stitle">Download the CourtListener judge and court files</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
 <p class="how">Run local-data-processing.ipynb section 3. It downloads courts, people-db-people, people-db-positions and people-db-political-affiliations from the CourtListener bulk-data storage (small files, not API requests). It takes the newest snapshot date.</p>
-<p class="why"><b>Why:</b> The court file gives the court group of each opinion. The judge files give the appointing president and party for the position test.</p>
+<p class="why"><b>Why:</b> The court file gives the court group of each API opinion. The judge files give the appointing president and party for the position test.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 3.1</span><button class="copy" type="button">Copy</button></div><pre><code># 3.1 List the storage and download the newest set
 import xml.etree.ElementTree as ET
 BUCKET = &quot;https://com-courtlistener-storage.s3-us-west-2.amazonaws.com&quot;
@@ -268,11 +268,11 @@ for w in want:
     print(dest.name, round(dest.stat().st_size / 1e6, 2), &quot;MB&quot;)</code></pre></div>
 <p class="meta"><b>Done when:</b> The four files are in data/raw/courtlistener/people-db/. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-08'>P0-08</a></span></p>
 </div></details>
-<details class="step" id="P1-03" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-03 done"><span class="sid">P1-03</span><span class="stitle">Checksum and register the files</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-03" data-phase="1" data-where="Local" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P1-03 done"><span class="sid">P1-03</span><span class="stitle">Checksum and register the files</span><span class="where w-Local">Local</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
-<p class="how">The download cells call register(): it writes the name, size, SHA-256 and version of each file to the corpus register. Run show_register() to check. For the API data, add one register row at the end of the collection (P1-06) with the date range of the responses.</p>
-<p class="why"><b>Why:</b> A checksum proves later that the file did not change and that a download was complete.</p>
+<p class="how">The download cells call register(): it writes the name, size, SHA-256 and version of each file to the corpus register. Run show_register() to check. Cell 6.2 adds the COLD Cases row (dataset revision; the parquet files are not kept). For the API data, add one register row at the end of the collection (P1-06) with the date range of the responses.</p>
+<p class="why"><b>Why:</b> A checksum proves later that the file did not change and that a download was complete. The dataset revision does the same for COLD Cases.</p>
 <p>Cell 3.1 registers the court and judge files, cell 7.1 ConvoKit. Check the register:</p><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">Show the register</span><button class="copy" type="button">Copy</button></div><pre><code>show_register()</code></pre></div><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">Register the API data (run when P1-06 is complete; cell 6.2 registers COLD Cases)</span><button class="copy" type="button">Copy</button></div><pre><code>import json, glob
 files = [f for f in glob.glob(str(CL_CACHE / &quot;*.json&quot;)) if not Path(f).name.startswith(&quot;_&quot;)]
 dates = sorted(json.load(open(f))[&quot;fetched&quot;][:10] for f in files)
@@ -282,13 +282,13 @@ P._append_row(PATHS[&quot;register&quot;], P.REGISTER_COLS, {&quot;corpus&quot;:
     &quot;licence&quot;: &quot;Public domain (opinions); CourtListener terms for the API&quot;,
     &quot;citation&quot;: &quot;Free Law Project, CourtListener&quot;})
 show_register()</code></pre></div>
-<p class="meta"><b>Done when:</b> Each downloaded file has a row in the register. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-02'>P1-02</a></span></p>
+<p class="meta"><b>Done when:</b> Each downloaded file or dataset has a row in the register. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-02'>P1-02</a></span></p>
 </div></details>
-<details class="step" id="P1-04" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-04 done"><span class="sid">P1-04</span><span class="stitle">Test one API query and record the fields</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-04" data-phase="1" data-where="Local" data-status="Done" open>
+<summary><input type="checkbox" class="main" aria-label="P1-04 done"><span class="sid">P1-04</span><span class="stitle">Test the two court sources and record the fields</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
-<p class="how">Run section 4 (1 request). It gets the first page of one query, prints the result count, the number of results on a page and the fields, and writes docs/part1/courtlistener-api-fields.md. Confirm that the text extract shows the label and that the nested opinion list has only the opinions that match.</p>
-<p class="why"><b>Why:</b> A small test finds problems before a collection that takes many days of the request limit.</p>
+<p class="how">Run section 4. Cell 4.1 scans the first COLD Cases file (one download; some minutes) and shows the fields, the court groups and how many opinions have an author ID. Cell 4.2 makes 1 API request with a filed-after date and checks that the date filter works. Cell 4.3 writes docs/part1/courtlistener-api-fields.md.</p>
+<p class="why"><b>Why:</b> A small test finds problems before the full scan and before the API part uses the request limit.</p>
 <p>Cell 4.1 downloads and scans the first COLD Cases file (some hundred MB; some minutes). Cell 4.2 makes 1 API request.</p><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 4.1</span><button class="copy" type="button">Copy</button></div><pre><code># 4.1 COLD test: scan the first file. Check the number of decisions, the fields and one hit.
 cold_cases.run(workers=1, limit_files=1)
 first = cold_cases.stem_of(COLD_FILES[0])
@@ -321,7 +321,7 @@ note = [&quot;# Court opinion fields&quot;, &quot;&quot;, f&quot;Checked {TODAY}
         f&quot;Results on one page: {len(page[&#x27;results&#x27;])}.&quot;]
 (PATHS[&quot;docs&quot;] / &quot;courtlistener-api-fields.md&quot;).write_text(&quot;\n&quot;.join(note) + &quot;\n&quot;)
 print(&quot;saved&quot;)</code></pre></div>
-<p class="meta"><b>Done when:</b> The field note is saved and the page size is known. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-01'>P1-01</a></span></p>
+<p class="meta"><b>Done when:</b> The field note is saved. The COLD Cases test file has hits with a court group. The API date filter works. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-01'>P1-01</a></span></p>
 </div></details>
 <details class="step" id="P1-05" data-phase="1" data-where="Local" data-status="In progress" open>
 <summary><input type="checkbox" class="main" aria-label="P1-05 done"><span class="sid">P1-05</span><span class="stitle">Test the count function</span><span class="where w-Local">Local</span><span class="status s-Inprogress">In progress</span></summary>
@@ -331,11 +331,11 @@ print(&quot;saved&quot;)</code></pre></div>
 <div class="box shell"><div class="boxhead"><span class="lang">Terminal</span><span class="btitle">Run the tests</span><button class="copy" type="button">Copy</button></div><pre><code>python scripts/part1/test_part1_lib.py</code></pre><p class="boxnote">Expected output: 20 of 20 cases pass.</p></div>
 <p class="meta"><b>Done when:</b> The tests pass and the script is committed. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-06'>P0-06</a> <a class='dep' href='#P0-07'>P0-07</a></span></p>
 </div></details>
-<details class="step" id="P1-06" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-06 done"><span class="sid">P1-06</span><span class="stitle">Collect the label and marker hits through the API</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-06" data-phase="1" data-where="Local" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P1-06 done"><span class="sid">P1-06</span><span class="stitle">Collect the label and marker hits: COLD Cases scan, then the API</span><span class="where w-Local">Local</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
-<p class="how">Run section 5 (or `python scripts/part1/cl_api.py`). It runs one search query for each label and marker in docs/part1/courtlistener-queries.csv and saves each result page in data/raw/courtlistener/api-cache/. It stops at the hour or day limit and continues on the next run. Run it each day until cell 5.2 shows that all queries are complete. In-scope labels go first.</p>
-<p class="why"><b>Why:</b> The search index gives the opinions that have each label, with date, court, opinion type and author ID. A full-text download of all opinions is not possible inside the request limits.</p>
+<p class="how">Run section 5. (1) COLD Cases: cell 5.1, or in a terminal `caffeinate -i python scripts/part1/cold_cases.py --workers 4`. It downloads each parquet file, counts the labels and markers with the label-map patterns, writes checkpoint files and deletes the download. It continues where it stopped. (2) Cell 5.2 joins the checkpoints, finds the last full month of COLD Cases and sets API_FROM (12 months before it). (3) API: cell 5.3 runs one search query for each label and marker for opinions filed from API_FROM. It stops at the hour or day limit: run it again until cell 5.4 shows that all queries are complete.</p>
+<p class="why"><b>Why:</b> The full text permits the same count as in the other corpora (uses, marker windows) and has no request limit. The API covers only the last years, thus it needs few requests.</p>
 <ul class='todo'><li><label><input type='checkbox' class='sub'> <span>COLD Cases: run the scan in a terminal (box below) or run cell 5.1. Each file is downloaded, counted and deleted. A stopped run continues where it stopped.</span></label></li><li><label><input type='checkbox' class='sub'> <span>Run cell 5.2. It joins the checkpoints, finds the last full month of COLD Cases and sets <code>API_FROM</code> (12 months before it).</span></label></li><li><label><input type='checkbox' class='sub'> <span>API: run cell 5.3. It stops with the word STOP when the hour or day limit is reached. Run it again after the time in the message.</span></label></li><li><label><input type='checkbox' class='sub'> <span>Cell 5.4 shows the progress and the number of requests that remain.</span></label></li><li><label><input type='checkbox' class='sub'> <span>Complete when cell 5.2 shows all files done and cell 5.4 shows all queries complete. Then add the API register row (P1-03).</span></label></li></ul><div class="box shell"><div class="boxhead"><span class="lang">Terminal</span><span class="btitle">COLD Cases scan from a terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/Documents/Programming/trans-legal-history-tdm
 conda activate part1
 caffeinate -i python scripts/part1/cold_cases.py --workers 4</code></pre><p class="boxnote">caffeinate keeps the Mac awake during the run. The run time is not known before the test in step P1-04: cell 4.1 shows the seconds for one file, and cell 2.2 shows the number of files. To test on 2 files first, add --limit-files 2.</p></div><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 5.1</span><button class="copy" type="button">Copy</button></div><pre><code># 5.1 COLD scan (all files). Safe to stop (Kernel, Interrupt) and to run again.
@@ -362,14 +362,14 @@ print(&quot;complete:&quot;, int(st.done.sum()), &quot;of&quot;, len(st), &quot;
       int((st.pages_total_est - st.pages).clip(lower=0).sum()), &quot;| budget:&quot;, client.budget())
 st</code></pre></div><div class="box shell"><div class="boxhead"><span class="lang">Terminal</span><span class="btitle">API part from a terminal (after cell 5.2; use the API_FROM date that cell 5.2 prints)</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/Documents/Programming/trans-legal-history-tdm
 conda activate part1
-python scripts/part1/cl_api.py --filed-after 2023-03-01</code></pre><p class="boxnote">Replace 2023-03-01 with your API_FROM date. The run is short (it waits only for the minute limit).</p></div><p>Disk: one parquet file at a time for each worker is on the disk during the scan. The checkpoint files are small. The queries are in <code>docs/part1/courtlistener-queries.csv</code>. Do not change a query after the collection starts: give a changed query a new ID (v2). If the label map changes, the first filter in <code>cold_cases.py</code> must be checked (cell 2.2 does this) and the COLD Cases scan must run again.</p>
-<p class="meta"><b>Done when:</b> Cell 5.2 shows all queries complete. The API data has a register row. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-04'>P1-04</a> <a class='dep' href='#P1-05'>P1-05</a></span></p>
+python scripts/part1/cl_api.py --filed-after 2022-12-01</code></pre><p class="boxnote">Replace 2023-03-01 with your API_FROM date. The run is short (it waits only for the minute limit).</p></div><p>Disk: one parquet file at a time for each worker is on the disk during the scan. The checkpoint files are small. The queries are in <code>docs/part1/courtlistener-queries.csv</code>. Do not change a query after the collection starts: give a changed query a new ID (v2). If the label map changes, the first filter in <code>cold_cases.py</code> must be checked (cell 2.2 does this) and the COLD Cases scan must run again.</p>
+<p class="meta"><b>Done when:</b> Cell 5.2 shows all COLD Cases files done. Cell 5.4 shows all queries complete. The two sources have register rows. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-04'>P1-04</a> <a class='dep' href='#P1-05'>P1-05</a></span></p>
 </div></details>
-<details class="step" id="P1-07" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-07 done"><span class="sid">P1-07</span><span class="stitle">Build and aggregate the court counts</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-07" data-phase="1" data-where="Local" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P1-07 done"><span class="sid">P1-07</span><span class="stitle">Build and aggregate the court counts</span><span class="where w-Local">Local</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
-<p class="how">Run section 6. Cell 6.1 makes cl_hits.csv (one row for each opinion that matched) and cl_label_counts.csv: year, court group, opinion group (lead, concurrence, dissent), precedential status, label or marker, documents with a use. Cell 6.3 gets the totals of published opinions by year for three court sets (1 request each; 231 requests) for the rate check. Keep published opinions as the main set.</p>
-<p class="why"><b>Why:</b> The analysis needs year and court for each hit. Lead opinions and dissents must be separate for the register split. The totals show whether a label grows faster than the corpus.</p>
+<p class="how">Run section 6. Cell 6.1 makes cl_hits.csv (COLD Cases rows, plus API rows for decisions that COLD Cases does not have; column source) and cl_label_counts.csv: year, court group, opinion group (lead, concurrence, dissent), precedential status, label or marker, documents with a use. Cell 6.3 makes the totals of published decisions by year for three court sets: from COLD Cases for the years that it covers, from the API for the last years (1 request for each year and set). Cell 6.4 compares the two sources where they cover the same period. Keep published opinions as the main set.</p>
+<p class="why"><b>Why:</b> The analysis needs year and court for each hit. Lead opinions and dissents must be separate for the register split. The totals show whether a label grows faster than the corpus. The source check shows whether the change of source near 2024 changes the counts.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 6.1</span><button class="copy" type="button">Copy</button></div><pre><code># 6.1 api_hits.csv (from the saved API pages), then cl_hits.csv = COLD rows + API rows that COLD does not have
 src = json.loads((PROC / &quot;cl_sources.json&quot;).read_text()); API_FROM = src[&quot;api_from&quot;]
 courts_file = sorted((RAW / &quot;courtlistener&quot; / &quot;people-db&quot;).glob(&quot;courts-*.csv*&quot;))[-1]
@@ -429,13 +429,13 @@ for label, tag in [(&quot;all years&quot;, &quot;&quot;), (&quot;overlap months&
 src_chk = pd.DataFrame(out)
 src_chk.to_csv(PROC / &quot;cl_source_check.csv&quot;, index=False)
 src_chk</code></pre></div>
-<p class="meta"><b>Done when:</b> cl_label_counts.csv and cl_totals.csv exist and the quick chart looks plausible. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-06'>P1-06</a></span></p>
+<p class="meta"><b>Done when:</b> cl_label_counts.csv, cl_totals.csv and cl_source_check.csv exist and the quick chart looks plausible. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-06'>P1-06</a></span></p>
 </div></details>
-<details class="step" id="P1-08" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-08 done"><span class="sid">P1-08</span><span class="stitle">Download the ConvoKit corpus</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-08" data-phase="1" data-where="Local" data-status="Done" open>
+<summary><input type="checkbox" class="main" aria-label="P1-08 done"><span class="sid">P1-08</span><span class="stitle">Download the ConvoKit corpus</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
 <p class="how">Run section 7: `Corpus(filename=download(&quot;supreme-corpus&quot;, data_dir=...))`. The notebook records the convokit version and download date in the register.</p>
-<p class="why"><b>Why:</b> The corpus has speaker type (justice or advocate), side and votes, 1955 to 2023.</p>
+<p class="why"><b>Why:</b> The corpus has speaker type (justice or advocate), side and votes. The downloaded version covers the 1955 to 2019 terms.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 7.1</span><button class="copy" type="button">Copy</button></div><pre><code># 7.1 Download into data/raw/convokit/ and register
 from importlib.metadata import version as pkg_version
 from convokit import Corpus, download
@@ -452,8 +452,8 @@ P._append_row(PATHS[&quot;register&quot;], P.REGISTER_COLS, {&quot;corpus&quot;:
     &quot;citation&quot;: &quot;Danescu-Niculescu-Mizil et al. 2012; Chang et al. 2020&quot;})</code></pre></div>
 <p class="meta"><b>Done when:</b> The corpus loads and has a row in the register. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-08'>P0-08</a></span></p>
 </div></details>
-<details class="step" id="P1-09" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-09 done"><span class="sid">P1-09</span><span class="stitle">Count labels in oral arguments</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-09" data-phase="1" data-where="Local" data-status="Done" open>
+<summary><input type="checkbox" class="main" aria-label="P1-09 done"><span class="sid">P1-09</span><span class="stitle">Count labels in oral arguments</span><span class="where w-Local">Local</span><span class="status s-Done">Done</span></summary>
 <div class="sbody">
 <p class="how">Run section 8. For each utterance save case ID, year, speaker ID, speaker type, side, label and marker counts and word count. Also save total words for each year and speaker type.</p>
 <p class="why"><b>Why:</b> Utterance-level counts compare justices with advocates in the same argument.</p>
@@ -484,10 +484,10 @@ print(len(oral_hits), &quot;utterances with a hit&quot;)
 log(&quot;P1-09-oral&quot;, &quot;8&quot;, [&quot;ConvoKit supreme-corpus&quot;], [&quot;scotus_oral_hits.csv&quot;, &quot;scotus_oral_totals.csv&quot;])</code></pre></div>
 <p class="meta"><b>Done when:</b> scotus_oral_hits.csv and scotus_oral_totals.csv exist and the run is in the run log. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-05'>P1-05</a> <a class='dep' href='#P1-08'>P1-08</a></span></p>
 </div></details>
-<details class="step" id="P1-10" data-phase="1" data-where="Desk" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-10 done"><span class="sid">P1-10</span><span class="stitle">Make the Supreme Court trans case list</span><span class="where w-Desk">Desk</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-10" data-phase="1" data-where="Desk" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P1-10 done"><span class="sid">P1-10</span><span class="stitle">Make the Supreme Court trans case list</span><span class="where w-Desk">Desk</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
-<p class="how">Run section 9. It lists candidate cases with hits in oral argument or in a Supreme Court opinion. Read each case summary. Fill docs/part1/scotus-trans-cases.csv: include or exclude, with a reason, the ConvoKit case ID and the CourtListener cluster ID (cl_cluster_id).</p>
+<p class="how">Run section 9. It lists candidate cases with hits in oral argument or in a Supreme Court opinion. Read each case summary. Fill docs/part1/scotus-trans-cases.csv: include or exclude, with a reason, a short_name that identifies the case in an article (for example Skrmetti, not United States), the ConvoKit case ID and the CourtListener cluster ID (cl_cluster_id). Run cell 9.1 again after the API part of P1-06 and after P1-11.</p>
 <p class="why"><b>Why:</b> Many hits are passing uses in cases about other subjects. The position tests and the document links need the cases that are on the subject.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 9.1</span><button class="copy" type="button">Copy</button></div><pre><code># 9.1 Candidates from oral argument and from Supreme Court opinions
 hits = load(&quot;cl_hits.csv&quot;)
@@ -499,48 +499,77 @@ sc = sc.rename(&quot;scope_labels_found&quot;).reset_index().sort_values([&quot;
 oc.sort_values(&quot;oral_scope_uses&quot;, ascending=False).to_csv(PROC / &quot;scotus_candidates_oral.csv&quot;, index=False)
 sc.to_csv(PROC / &quot;scotus_candidates_opinions.csv&quot;, index=False)
 print(len(oc), &quot;argued cases,&quot;, len(sc), &quot;Supreme Court decisions with an in-scope label&quot;)
-sc.head(25)</code></pre></div><p>Then fill <code>docs/part1/scotus-trans-cases.csv</code>: include (yes or no), reason, convokit_case_id, cl_cluster_id (the number in the CourtListener address of the case; it is the column cluster_id in the candidate table), short_name (a name that identifies the case in an article). Check the 3 seed rows.</p>
-<p class="meta"><b>Done when:</b> The list is committed with a decision and a reason for each case. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-07'>P1-07</a> <a class='dep' href='#P1-09'>P1-09</a></span></p>
+sc.head(25)</code></pre></div><p class='done-note'>21 Dec 2026: <code>docs/part1/scotus-trans-cases.csv</code> has the decision of the author for each candidate of the first run. Included: Farmer, Bostock, Harris Funeral Homes, 303 Creative, Skrmetti, Chiles v. Salazar, West Virginia v. B.P.J. Excluded: Kincaid v. Williams (certiorari denied) and the other candidates (not on point enough).</p><p>For a new candidate, add a row: include (yes or no), reason, convokit_case_id, cl_cluster_id (the number in the CourtListener address of the case; it is the column cluster_id in the candidate table), short_name (a name that identifies the case in an article). Still open: the cluster IDs of Skrmetti, Chiles and B.P.J. (run cell 9.1 again after the API part of P1-06), and a check of the columns side_for_trans_party and citation.</p>
+<p class="meta"><b>Done when:</b> The list is committed with a decision, a reason and a short name for each case. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-07'>P1-07</a> <a class='dep' href='#P1-09'>P1-09</a></span></p>
 </div></details>
-<details class="step" id="P1-11" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-11 done"><span class="sid">P1-11</span><span class="stitle">Add oral arguments after 2023</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-11" data-phase="1" data-where="Local" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P1-11 done"><span class="sid">P1-11</span><span class="stitle">Add oral arguments after the 2019 term</span><span class="where w-Local">Local</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
-<p class="how">Download the transcript PDFs for later cases on the list (for example United States v. Skrmetti, argued 4 Dec 2024) from supremecourt.gov into data/raw/scotus-transcripts/. Run section 10. It parses the turns by speaker and counts them with source = &quot;Court website&quot;.</p>
+<p class="how">ConvoKit ends with the 2019 term. Put the transcript PDFs of later cases on the list from supremecourt.gov into data/raw/scotus-transcripts/ and add each file to TRANSCRIPTS in cell 10.1 (case ID, term year, side of each advocate). Run section 10 after section 8. It parses the turns by speaker, stops before the word index, and counts the turns with source = &quot;Court website&quot;.</p>
 <p class="why"><b>Why:</b> The most recent cases are the most important for H5 and H6. The source mark keeps the difference in transcript format visible.</p>
-<div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 10.1</span><button class="copy" type="button">Copy</button></div><pre><code># 10.1 Parse turns by speaker and count them
+<p>ConvoKit ends with the 2019 term. Four transcripts from supremecourt.gov are in <code>data/raw/scotus-transcripts/</code> and in <code>TRANSCRIPTS</code>: <code>21-476_k43e.pdf</code> (303 Creative v. Elenis), <code>23-477_hgdj.pdf</code> (United States v. Skrmetti), <code>24-539_omq2.pdf</code> (Chiles v. Salazar), <code>24-43_nmdk.pdf</code> (West Virginia v. B.P.J.). Run the cell after section 8. For another case, add the PDF and one line in <code>TRANSCRIPTS</code> with the case ID, the term year and the side of each advocate (1 = petitioner, 0 = respondent, 2 = amicus curiae).</p><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 10.1</span><button class="copy" type="button">Copy</button></div><pre><code># 10.1 Parse turns by speaker and count them
+# TRANSCRIPTS: file name: (case_id, term year, {advocate: side}). case_id and year follow ConvoKit:
+# the year is the term year (an argument in January 2026 is in the 2025 term).
+# Side codes follow ConvoKit: 1 = petitioner, 0 = respondent, 2 = amicus curiae.
 from pypdf import PdfReader
 TR_DIR = RAW / &quot;scotus-transcripts&quot;
 TR_DIR.mkdir(parents=True, exist_ok=True)
-TRANSCRIPTS = {  # file name: (case_id, argument year)
-    # &quot;23-477_skrmetti.pdf&quot;: (&quot;2024_23-477&quot;, 2024),
+TRANSCRIPTS = {
+    # 303 Creative LLC v. Elenis, argued 5 Dec 2022. Mr. Fletcher: United States as amicus curiae, for the respondents.
+    &quot;21-476_k43e.pdf&quot;: (&quot;2022_21-476&quot;, 2022, {&quot;MS. WAGGONER&quot;: 1, &quot;MR. OLSON&quot;: 0, &quot;MR. FLETCHER&quot;: 2}),
+    # United States v. Skrmetti, argued 4 Dec 2024. Mr. Strangio: respondents L.W. et al., who supported the petitioner.
+    &quot;23-477_hgdj.pdf&quot;: (&quot;2024_23-477&quot;, 2024, {&quot;GENERAL PRELOGAR&quot;: 1, &quot;MR. STRANGIO&quot;: 1, &quot;MR. RICE&quot;: 0, &quot;MR. DAVIS&quot;: 0}),  # &quot;MR. DAVIS&quot; is one line of Mr. Rice (name error in the transcript)
+    # Chiles v. Salazar, argued 7 Oct 2025. Mr. Mooppan: United States as amicus curiae, for the petitioner.
+    &quot;24-539_omq2.pdf&quot;: (&quot;2025_24-539&quot;, 2025, {&quot;MR. CAMPBELL&quot;: 1, &quot;MR. MOOPPAN&quot;: 2, &quot;MS. STEVENSON&quot;: 0}),
+    # West Virginia v. B.P.J., argued 13 Jan 2026. Mr. Mooppan: United States as amicus curiae, for the petitioners.
+    &quot;24-43_nmdk.pdf&quot;: (&quot;2025_24-43&quot;, 2025, {&quot;MR. WILLIAMS&quot;: 1, &quot;MR. MOOPPAN&quot;: 2, &quot;MR. BLOCK&quot;: 0}),
+}
+JUSTICE_ID = {  # transcript name: ConvoKit speaker ID (the last two are not in ConvoKit: same ID pattern)
+    &quot;CHIEF JUSTICE ROBERTS&quot;: &quot;j__john_g_roberts_jr&quot;, &quot;JUSTICE THOMAS&quot;: &quot;j__clarence_thomas&quot;,
+    &quot;JUSTICE ALITO&quot;: &quot;j__samuel_a_alito_jr&quot;, &quot;JUSTICE SOTOMAYOR&quot;: &quot;j__sonia_sotomayor&quot;,
+    &quot;JUSTICE KAGAN&quot;: &quot;j__elena_kagan&quot;, &quot;JUSTICE GORSUCH&quot;: &quot;j__neil_gorsuch&quot;,
+    &quot;JUSTICE KAVANAUGH&quot;: &quot;j__brett_m_kavanaugh&quot;, &quot;JUSTICE BARRETT&quot;: &quot;j__amy_coney_barrett&quot;,
+    &quot;JUSTICE JACKSON&quot;: &quot;j__ketanji_brown_jackson&quot;,
 }
 SPK = re.compile(r&quot;^\s*((?:CHIEF )?JUSTICE [A-Z]+|M[RS]S?\. [A-Z]+|GENERAL [A-Z]+):\s*(.*)$&quot;)
-new_rows = []
-for fname, (case_id, year) in TRANSCRIPTS.items():
+SKIP = re.compile(r&quot;^\s*(\d+|Official|Official - Subject to Final Review|Heritage Reporting Corporation)?\s*$&quot;)
+new_rows, new_totals = [], []
+for fname, (case_id, year, sides) in TRANSCRIPTS.items():
     pdf = TR_DIR / fname
     register(pdf, &quot;Supreme Court transcripts&quot;, &quot;https://www.supremecourt.gov/oral_arguments/argument_transcript&quot;, TODAY)
-    lines = &quot;\n&quot;.join(p.extract_text() or &quot;&quot; for p in PdfReader(pdf).pages).splitlines()
+    full = &quot;\n&quot;.join(p.extract_text() or &quot;&quot; for p in PdfReader(pdf).pages)
+    end = full.rfind(&quot;(Whereupon&quot;)          # the word index after this line is not speech
+    assert end &gt; 0, f&quot;{fname}: end line not found&quot;
     turns, cur = [], None
-    for ln in lines:
+    for ln in full[:end].splitlines():
         m = SPK.match(ln)
         if m:
             cur = [m.group(1), m.group(2)]; turns.append(cur)
-        elif cur and ln.strip() and not re.fullmatch(r&quot;\s*\d+\s*&quot;, ln):
+        elif cur and not SKIP.match(ln):
             cur[1] += &quot; &quot; + ln.strip()
+    unknown = sorted({s for s, _ in turns if &quot;JUSTICE&quot; not in s and s not in sides})
+    if unknown:
+        print(&quot;  no side for:&quot;, unknown)
+    words = {&quot;J&quot;: [0, 0], &quot;A&quot;: [0, 0]}
     for k, (spk, text) in enumerate(turns):
+        stype = &quot;J&quot; if &quot;JUSTICE&quot; in spk else &quot;A&quot;
         res = C.count(text)
+        words[stype][0] += 1; words[stype][1] += res[&quot;words&quot;]
         if res[&quot;any&quot;]:
             row = {&quot;utt_id&quot;: f&quot;{case_id}_{k}&quot;, &quot;conversation_id&quot;: case_id, &quot;case_id&quot;: case_id, &quot;year&quot;: year,
-                   &quot;speaker_id&quot;: spk, &quot;speaker_type&quot;: &quot;J&quot; if &quot;JUSTICE&quot; in spk else &quot;A&quot;, &quot;side&quot;: &quot;&quot;,
-                   &quot;source&quot;: &quot;Court website&quot;}
+                   &quot;speaker_id&quot;: JUSTICE_ID.get(spk, spk), &quot;speaker_type&quot;: stype,
+                   &quot;side&quot;: &quot;&quot; if stype == &quot;J&quot; else sides.get(spk, &quot;&quot;), &quot;source&quot;: &quot;Court website&quot;}
             row.update(C.flat(res)); new_rows.append(row)
-    print(fname, len(turns), &quot;turns&quot;)
+    new_totals += [{&quot;year&quot;: year, &quot;speaker_type&quot;: t, &quot;utterances&quot;: w[0], &quot;words&quot;: w[1], &quot;case_id&quot;: case_id} for t, w in words.items()]
+    print(fname, case_id, len(turns), &quot;turns,&quot;, sum(r[&quot;case_id&quot;] == case_id for r in new_rows), &quot;with a hit&quot;)
 if new_rows:
     oh = pd.concat([pd.read_csv(PROC / &quot;scotus_oral_hits.csv&quot;), pd.DataFrame(new_rows)], ignore_index=True)
     oh = oh.drop_duplicates(&quot;utt_id&quot;, keep=&quot;last&quot;)
     oh.to_csv(PROC / &quot;scotus_oral_hits.csv&quot;, index=False)
-    log(&quot;P1-11-transcripts&quot;, &quot;10&quot;, list(TRANSCRIPTS), [&quot;scotus_oral_hits.csv&quot;])</code></pre></div>
-<p class="meta"><b>Done when:</b> The later cases are in scotus_oral_hits.csv with the source mark. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-10'>P1-10</a></span></p>
+    pd.DataFrame(new_totals).to_csv(PROC / &quot;scotus_transcript_totals.csv&quot;, index=False)
+    log(&quot;P1-11-transcripts&quot;, &quot;10&quot;, list(TRANSCRIPTS), [&quot;scotus_oral_hits.csv&quot;, &quot;scotus_transcript_totals.csv&quot;])
+    print(oh.groupby([&quot;source&quot;, &quot;case_id&quot;]).size().to_string())</code></pre></div>
+<p class="meta"><b>Done when:</b> The later cases are in scotus_oral_hits.csv with the source mark, and scotus_transcript_totals.csv has their word totals. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-10'>P1-10</a></span></p>
 </div></details>
 <details class="step" id="P1-12" data-phase="1" data-where="Web" data-status="Not started" open>
 <summary><input type="checkbox" class="main" aria-label="P1-12 done"><span class="sid">P1-12</span><span class="stitle">Ask the Trans Legislation Tracker for a data file</span><span class="where w-Web">Web</span><span class="status s-Notstarted">Not started</span></summary>
@@ -559,12 +588,12 @@ I am writing a law review article on the words that courts, legislatures and the
 Thank you.</code></pre></div>
 <p class="meta"><b>Done when:</b> An answer is saved, or 3 weeks pass and the manual template (P1-13) is used. <span class="deps"><b>Needs:</b> none</span></p>
 </div></details>
-<details class="step" id="P1-13" data-phase="1" data-where="Local" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P1-13 done"><span class="sid">P1-13</span><span class="stitle">Collect the state bill list</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P1-13" data-phase="1" data-where="Local" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P1-13 done"><span class="sid">P1-13</span><span class="stitle">Collect the state bill list</span><span class="where w-Local">Local</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
-<p class="how">Fill data/raw/tlt/tlt-bills.csv (template: state, year, bill_number, title, category, status, source_url, collected_date) from the data file or from the Tracker pages. Run section 11. It counts labels and markers in the titles and saves tlt_label_counts.csv by state, year and status.</p>
+<p class="how">data/raw/tlt/tlt-bills.csv has the bill list (columns of the template: state, year, bill_number, title, category, status, source_url, collected_date, notes; plus outcome, became_law, session, pdf_file, pdf_version). Run section 11. Cell 11.1 counts labels and markers in the titles and saves tlt_label_counts.csv by state, year and status. Cell 11.2 counts the bill texts (PDF files in data/raw/tlt/pdfs/) and saves tlt_text_hits.csv and tlt_text_label_counts.csv (protocol 1.3).</p>
 <p class="why"><b>Why:</b> State bills are the state legislative series. Bill status separates proposed law from enacted law.</p>
-<p>Template columns: state, year, bill_number, title, category, status, source_url, collected_date, notes. One row for each bill.</p><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 11.1</span><button class="copy" type="button">Copy</button></div><pre><code># 11.1 Count the titles
+<p class='done-note'>21 Dec 2026: <code>data/raw/tlt/tlt-bills.csv</code> has 414 bills (passed or vetoed, 2022 to 2026), made from the file of the author. The bill texts (278 PDF files) are in <code>data/raw/tlt/pdfs/</code>.</p><p>Columns: state, year, bill_number, title, category, status, source_url, collected_date, notes, outcome, became_law, session, pdf_file, pdf_version. The cell counts the titles only.</p><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 11.1</span><button class="copy" type="button">Copy</button></div><pre><code># 11.1 Count the titles
 import shutil
 TLT = RAW / &quot;tlt&quot; / &quot;tlt-bills.csv&quot;
 TLT.parent.mkdir(parents=True, exist_ok=True)
@@ -582,11 +611,42 @@ if len(bills):
     tlt.to_csv(PROC / &quot;tlt_label_counts.csv&quot;, index=False)
     register(TLT, &quot;Trans Legislation Tracker bill list&quot;, &quot;https://translegislation.com/&quot;, TODAY)
     log(&quot;P1-13-tlt&quot;, &quot;11&quot;, [&quot;tlt-bills.csv&quot;], [&quot;tlt_label_counts.csv&quot;])
-    print(len(bills), &quot;bills;&quot;, int((flat.filter(like=&quot;L_&quot;).sum(axis=1) &gt; 0).sum()), &quot;titles with a label&quot;)</code></pre></div>
-<p class="meta"><b>Done when:</b> tlt_label_counts.csv exists and the run is in the run log. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-05'>P1-05</a> <a class='dep' href='#P1-12'>P1-12</a></span></p>
+    print(len(bills), &quot;bills;&quot;, int((flat.filter(like=&quot;L_&quot;).sum(axis=1) &gt; 0).sum()), &quot;titles with a label&quot;)</code></pre></div><p>Bill texts (protocol 1.3): cell 11.2 counts the full text of each bill that has a PDF file. It is a second series (<code>state_bill_texts</code>) beside the title series (<code>state_bills</code>). pypdf is slow: the cell can take some minutes.</p><div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 11.2</span><button class="copy" type="button">Copy</button></div><pre><code># 11.2 Count the bill texts (PDF files). One row for each bill with a text; counts by state, year and status
+from pypdf import PdfReader
+PDF_DIR = RAW / &quot;tlt&quot; / &quot;pdfs&quot;
+bills = pd.read_csv(TLT, dtype=str).fillna(&quot;&quot;)
+rows, no_file, no_text = [], 0, []
+for r in bills.itertuples():
+    pdf = PDF_DIR / r.pdf_file if r.pdf_file else None
+    if pdf is None or not pdf.exists():
+        no_file += 1; continue
+    try:
+        text = &quot; &quot;.join(p.extract_text() or &quot;&quot; for p in PdfReader(pdf).pages)
+    except Exception as e:
+        no_text.append(f&quot;{r.pdf_file}: {type(e).__name__}&quot;); continue
+    res = C.count(text)
+    if res[&quot;words&quot;] &lt; 50:                      # a scan with no text layer
+        no_text.append(f&quot;{r.pdf_file}: {res[&#x27;words&#x27;]} words&quot;); continue
+    row = {&quot;state&quot;: r.state, &quot;year&quot;: r.year, &quot;bill_number&quot;: r.bill_number, &quot;status&quot;: r.status,
+           &quot;category&quot;: r.category, &quot;pdf_version&quot;: r.pdf_version}
+    row.update(C.flat(res)); rows.append(row)
+bt = pd.DataFrame(rows)
+bt[&quot;year&quot;] = pd.to_numeric(bt.year, errors=&quot;coerce&quot;)
+bt.to_csv(PROC / &quot;tlt_text_hits.csv&quot;, index=False)
+tx = long_counts(bt, [&quot;state&quot;, &quot;year&quot;, &quot;status&quot;], &quot;tlt_text&quot;)
+tx = tx.merge(bt.groupby([&quot;state&quot;, &quot;year&quot;, &quot;status&quot;]).size().rename(&quot;total_docs&quot;).reset_index(),
+              on=[&quot;state&quot;, &quot;year&quot;, &quot;status&quot;], how=&quot;left&quot;)
+tx.to_csv(PROC / &quot;tlt_text_label_counts.csv&quot;, index=False)
+Lsc = [f&quot;L_{x}&quot; for x in SCOPE]
+print(len(bills), &quot;bills |&quot;, len(bt), &quot;with a text |&quot;, no_file, &quot;with no file |&quot;, len(no_text), &quot;files with no usable text&quot;, no_text[:10])
+print(&quot;texts with a label:&quot;, int((bt.filter(like=&quot;L_&quot;).sum(axis=1) &gt; 0).sum()), &quot;| with an in-scope label:&quot;, int((bt[Lsc].sum(axis=1) &gt; 0).sum()))
+print(bt.assign(has_text=1).groupby(&quot;year&quot;).has_text.sum().to_frame(&quot;bills with a text&quot;).join(bills.groupby(pd.to_numeric(bills.year)).size().rename(&quot;bills in the list&quot;)))
+log(&quot;P1-13-tlt-text&quot;, &quot;11&quot;, [&quot;tlt-bills.csv&quot;, &quot;data/raw/tlt/pdfs&quot;], [&quot;tlt_text_hits.csv&quot;, &quot;tlt_text_label_counts.csv&quot;],
+    notes=f&quot;{len(bt)} of {len(bills)} bills have a text&quot;)</code></pre></div>
+<p class="meta"><b>Done when:</b> tlt_label_counts.csv and tlt_text_label_counts.csv exist and the runs are in the run log. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-05'>P1-05</a> <a class='dep' href='#P1-12'>P1-12</a></span></p>
 </div></details></section><section class='phase' id='ph2'><h2>2. ProQuest datasets (TDM Studio) <span class='pbar'><span data-bar='2'></span></span></h2>
-<details class="step" id="P2-01" data-phase="2" data-where="TDM Studio" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P2-01 done"><span class="sid">P2-01</span><span class="stitle">Rebuild the press dataset</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P2-01" data-phase="2" data-where="TDM Studio" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P2-01 done"><span class="sid">P2-01</span><span class="stitle">Rebuild the press dataset</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
 <p class="how">Build press-legal-v2 in the Workbench. Use query box Q1 in the research guide (method.md 3.1 query plus the query-gap terms). Use the publications in docs/publication-sources.csv. Dates: 1 Jan 1950 to 31 Dec 2026. Record the query text, the database list and the document count.</p>
 <p class="why"><b>Why:</b> The marker dictionary, the first-use check and the document links need the article text. The saved count table has only the old labels.</p>
@@ -599,8 +659,8 @@ Document count:
 Notes:</code></pre></div>
 <p class="meta"><b>Done when:</b> The dataset is complete. The count is compared with the old count of 95,394 and the difference is explained in Notes. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-06'>P0-06</a></span></p>
 </div></details>
-<details class="step" id="P2-02" data-phase="2" data-where="TDM Studio" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P2-02 done"><span class="sid">P2-02</span><span class="stitle">Build the Congressional and regulatory dataset</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P2-02" data-phase="2" data-where="TDM Studio" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P2-02 done"><span class="sid">P2-02</span><span class="stitle">Build the Congressional and regulatory dataset</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
 <p class="how">Select the ProQuest Congressional databases with the regulatory content (Federal Register, CFR). Use query box Q2 (labels only, no legal terms). Dates: 1 Jan 1950 to 31 Dec 2026. Name it congress-labels. Record the query, the database list, the content types and the count for each content type. Keep Congress and the agencies as two separate institutions.</p>
 <p class="why"><b>Why:</b> Congress: how members, staff and witnesses named trans people. Agencies: which labels the rules used. Agencies often name a group before Congress does.</p>
@@ -613,8 +673,8 @@ Document count:
 Notes:</code></pre></div>
 <p class="meta"><b>Done when:</b> The dataset is complete, with the count for each content type. <span class="deps"><b>Needs:</b> <a class='dep' href='#P0-06'>P0-06</a></span></p>
 </div></details>
-<details class="step" id="P2-03" data-phase="2" data-where="TDM Studio" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P2-03 done"><span class="sid">P2-03</span><span class="stitle">Build the Women&#x27;s Studies dataset</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
+<details class="step" id="P2-03" data-phase="2" data-where="TDM Studio" data-status="In progress" open>
+<summary><input type="checkbox" class="main" aria-label="P2-03 done"><span class="sid">P2-03</span><span class="stitle">Build the Women&#x27;s Studies dataset</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Inprogress">In progress</span></summary>
 <div class="sbody">
 <p class="how">Select ProQuest One Women&#x27;s Studies. Use query box Q3 (labels only). Dates: 1 Jan 1950 to 31 Dec 2026. Name it womens-studies-labels. Record the count by source type (magazines, newspapers, scholarly journals).</p>
 <p class="why"><b>Why:</b> This corpus gives two series: feminist and queer periodicals, and scholarly journals (the third series for the common-cause check, P6-11).</p>
@@ -832,7 +892,7 @@ fu.groupby([&quot;label_id&quot;, &quot;corpus&quot;]).date.min()</code></pre></
 <details class="step" id="P3-05" data-phase="3" data-where="TDM Studio" data-status="Not started" open>
 <summary><input type="checkbox" class="main" aria-label="P3-05 done"><span class="sid">P3-05</span><span class="stitle">Count the document links</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
 <div class="sbody">
-<p class="how">Run local section 13: it exports the case list and gets the opinion texts of those cases through the API (public domain; 1 request for each decision and each opinion). Upload both to the Workbench. Run section 9: (a) articles that name each case, by year; (b) articles that share 8 or more words in sequence with an opinion. Locally, cell 13.2 counts opinions with a label that name a newspaper in the corpus.</p>
+<p class="how">Run local section 13: it exports the case list and gets the opinion texts of those cases (public domain). Source order: texts that the COLD Cases scan saved, then COLD Cases by cluster ID, then the API (1 request for each decision and each opinion). Upload both to the Workbench. Run section 9: (a) articles that name each case, by year; (b) articles that share 8 or more words in sequence with an opinion. Locally, cell 13.2 counts opinions with a label that name a newspaper in the corpus.</p>
 <p class="why"><b>Why:</b> Time series show only timing. A quotation or a citation is direct evidence that one institution read the other.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 13.1</span><button class="copy" type="button">Copy</button></div><pre><code># 13.1 Opinion texts of the included cases (public domain) and the case list
 # Source order: (1) texts saved by the COLD scan, (2) COLD Cases by cluster ID, (3) the CourtListener API
@@ -937,6 +997,10 @@ if (PROC / &quot;tlt_label_counts.csv&quot;).exists():
     t = pd.read_csv(PROC / &quot;tlt_label_counts.csv&quot;)
     t[&quot;institution&quot;], t[&quot;subgroup&quot;] = &quot;state_bills&quot;, t.status
     parts.append(t)
+if (PROC / &quot;tlt_text_label_counts.csv&quot;).exists():   # second series: bill texts (protocol 1.3)
+    t = pd.read_csv(PROC / &quot;tlt_text_label_counts.csv&quot;)
+    t[&quot;institution&quot;], t[&quot;subgroup&quot;] = &quot;state_bill_texts&quot;, t.status
+    parts.append(t)
 for f in sorted(EXP.glob(&quot;counts_*.csv&quot;)) if EXP.exists() else []:
     t = pd.read_csv(f)          # columns: dataset, institution, group, year, item, kind, docs_with_use, uses, total_docs
     t[&quot;subgroup&quot;] = t[&quot;group&quot;]
@@ -946,14 +1010,14 @@ master = pd.concat([p[COLS] for p in parts], ignore_index=True)
 master = master.groupby([&quot;institution&quot;, &quot;subgroup&quot;, &quot;year&quot;, &quot;item&quot;, &quot;kind&quot;], dropna=False, as_index=False).sum(min_count=1)
 master.to_csv(PROC / &quot;master_counts.csv&quot;, index=False)
 print(master.groupby(&quot;institution&quot;).year.agg([&quot;min&quot;, &quot;max&quot;, &quot;count&quot;]))
-log(&quot;P3-07-master&quot;, &quot;14&quot;, [p for p in [&quot;cl_label_counts.csv&quot;, &quot;scotus_oral_hits.csv&quot;, &quot;tlt_label_counts.csv&quot;]] + [f.name for f in (EXP.glob(&quot;counts_*.csv&quot;) if EXP.exists() else [])], [&quot;master_counts.csv&quot;])</code></pre></div>
+log(&quot;P3-07-master&quot;, &quot;14&quot;, [p for p in [&quot;cl_label_counts.csv&quot;, &quot;scotus_oral_hits.csv&quot;, &quot;tlt_label_counts.csv&quot;, &quot;tlt_text_label_counts.csv&quot;]] + [f.name for f in (EXP.glob(&quot;counts_*.csv&quot;) if EXP.exists() else [])], [&quot;master_counts.csv&quot;])</code></pre></div>
 <p class="meta"><b>Done when:</b> master_counts.csv is built by one command and the data dictionary is committed. <span class="deps"><b>Needs:</b> <a class='dep' href='#P1-07'>P1-07</a> <a class='dep' href='#P1-09'>P1-09</a> <a class='dep' href='#P1-13'>P1-13</a> <a class='dep' href='#P3-06'>P3-06</a></span></p>
 </div></details></section><section class='phase' id='ph4'><h2>4. Term validation <span class='pbar'><span data-bar='4'></span></span></h2>
 <details class="step" id="P4-01" data-phase="4" data-where="TDM Studio" data-status="Not started" open>
-<summary><input type="checkbox" class="main" aria-label="P4-01 done"><span class="sid">P4-01</span><span class="stitle">Draw the precision samples and run the search check</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
+<summary><input type="checkbox" class="main" aria-label="P4-01 done"><span class="sid">P4-01</span><span class="stitle">Draw the precision samples and run the source checks</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
 <div class="sbody">
-<p class="how">Run local section 15 and Workbench section 11. For each institution and in-scope label, draw random hits across decades: 100 for transvestite, transsexual, transgender and gender identity, 50 for the others (all if fewer). Seed 20261216. Then run cell 15.3 (search check): it gets the full text of 40 or more sample opinions through the API and compares the search result with the label-map patterns.</p>
-<p class="why"><b>Why:</b> Precision tells how many hits are real uses of the label for a person or group. The search check shows that the CourtListener search index and the label-map patterns find the same opinions.</p>
+<p class="how">Run local section 15 and Workbench section 11. For each institution and in-scope label, draw random hits across decades: 100 for transvestite, transsexual, transgender and gender identity, 50 for the others (all if fewer). Seed 20261216. Then run cell 15.3 (search check): it gets the full text of 40 or more sample API opinions and compares the search result with the label-map patterns. Read cl_source_check.csv from cell 6.4 (COLD Cases against the API in the period that the two cover).</p>
+<p class="why"><b>Why:</b> Precision tells how many hits are real uses of the label for a person or group. The two checks show whether the search index (API rows, after the last COLD Cases month) and the label-map patterns (COLD Cases rows) find the same opinions.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 15.1</span><button class="copy" type="button">Copy</button></div><pre><code># 15.1 Draw the samples: 100 hits for the four main labels, 50 for the others, spread across decades
 # A COLD context is 200 characters on each side of the first use. An API context is the search result&#x27;s text extract.
 # Only contexts that show the label go into the sheet.
@@ -1031,7 +1095,7 @@ if len(chk):
         &quot;pattern_only&quot;: int(((d.search == 0) &amp; (d.pattern == 1)).sum())}), include_groups=False)
     print(g)
     log(&quot;P4-01-search-check&quot;, &quot;15.3&quot;, [&quot;cl_hits.csv&quot;, &quot;CourtListener API (opinion texts)&quot;], [&quot;cl_search_check.csv&quot;])</code></pre></div>
-<p class="meta"><b>Done when:</b> Sample lists are saved (local for open corpora, in the Workbench for ProQuest). cl_search_check.csv is saved. <span class="deps"><b>Needs:</b> <a class='dep' href='#P3-07'>P3-07</a></span></p>
+<p class="meta"><b>Done when:</b> Sample lists are saved (local for open corpora, in the Workbench for ProQuest). cl_search_check.csv and cl_source_check.csv are saved. <span class="deps"><b>Needs:</b> <a class='dep' href='#P3-07'>P3-07</a></span></p>
 </div></details>
 <details class="step" id="P4-02" data-phase="4" data-where="TDM Studio" data-status="Not started" open>
 <summary><input type="checkbox" class="main" aria-label="P4-02 done"><span class="sid">P4-02</span><span class="stitle">Code the precision samples</span><span class="where w-TDMStudio">TDM Studio</span><span class="status s-Notstarted">Not started</span></summary>
@@ -1122,7 +1186,7 @@ missing[:40]</code></pre></div>
 <details class="step" id="P5-03" data-phase="5" data-where="Local" data-status="Not started" open>
 <summary><input type="checkbox" class="main" aria-label="P5-03 done"><span class="sid">P5-03</span><span class="stitle">Add judge party for lower courts</span><span class="where w-Local">Local</span><span class="status s-Notstarted">Not started</span></summary>
 <div class="sbody">
-<p class="how">Run local section 18. It joins the author ID of each hit opinion to the judge files (positions, appointer, political affiliations) for the year of the opinion. An opinion with no author ID gets a last-name match on the judge field. Check 50 matches by hand. Calculate coverage by court level and decade. Use groups with coverage of 70% or more.</p>
+<p class="how">Run local section 18. It joins the author ID of each hit opinion to the judge files (positions, appointer, political affiliations) for the year of the opinion. An opinion with no author ID gets a last-name match on the judge field (COLD Cases rows often have the author name only). Check 50 matches by hand. Calculate coverage by court level and decade. Use groups with coverage of 70% or more.</p>
 <p class="why"><b>Why:</b> The appointing party is the position measure for lower courts. The coverage table shows where the test is valid.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">local-data-processing.ipynb cell 18.1</span><button class="copy" type="button">Copy</button></div><pre><code># 18.1 Load the judge files
 JD = RAW / &quot;courtlistener&quot; / &quot;people-db&quot;
@@ -1309,7 +1373,7 @@ mid.to_csv(RES / &quot;midpoints.csv&quot;, index=False); mid.round(1)</code></p
 <p class="why"><b>Why:</b> The Toda-Yamamoto form is valid for series with trends. A report of all lags prevents selection of the best result.</p>
 <div class="box code"><div class="boxhead"><span class="lang">Python (Jupyter)</span><span class="btitle">analysis.ipynb cell P6-05</span><button class="copy" type="button">Copy</button></div><pre><code># P6-05 Lead-lag tests (Toda-Yamamoto), all pairs, both directions, lags 1 to 3
 SERIES_PAIRS = [(&quot;press_core&quot;, &quot;federal_courts&quot;), (&quot;press_core&quot;, &quot;state_courts&quot;), (&quot;press_core&quot;, &quot;scotus_opinions&quot;),
-                (&quot;press_core&quot;, &quot;congress&quot;), (&quot;press_core&quot;, &quot;agencies&quot;), (&quot;press_core&quot;, &quot;state_bills&quot;),
+                (&quot;press_core&quot;, &quot;congress&quot;), (&quot;press_core&quot;, &quot;agencies&quot;), (&quot;press_core&quot;, &quot;state_bills&quot;), (&quot;press_core&quot;, &quot;state_bill_texts&quot;),
                 (&quot;press_queer&quot;, &quot;press_core&quot;), (&quot;congress&quot;, &quot;federal_courts&quot;)]
 rows = []
 for item in SCOPE:
@@ -1332,7 +1396,7 @@ ll.to_csv(RES / &quot;lead_lag.csv&quot;, index=False); ll.round(3)</code></pre>
 rows = []
 for item in [&quot;transgender&quot;, &quot;gender_identity&quot;, &quot;biological_sex&quot;]:
     df = series(item)
-    for law in [&quot;federal_courts&quot;, &quot;congress&quot;, &quot;state_bills&quot;]:
+    for law in [&quot;federal_courts&quot;, &quot;congress&quot;, &quot;state_bills&quot;, &quot;state_bill_texts&quot;]:
         if {&quot;press_core&quot;, law} &lt;= set(df):
             sub = df[[&quot;press_core&quot;, law]].dropna()
             if len(sub) &gt;= 20:

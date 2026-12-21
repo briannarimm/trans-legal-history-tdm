@@ -429,3 +429,39 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author decided the change of source and gave the example.
 - **Output:** The files above (not committed). Checks: `test_part1_lib.py` passes (20 of 20). The new code ran on synthetic data files and a simulated API: the fast filter and a full count of each text gave the same 1,064 opinions with a label.
 - **Status:** For review by the author. Claude did not run the code on a real COLD Cases file or make a request to the real API. Not verified: the real column layout of COLD Cases (for example the author identifier), the run time, the `filed_after` date filter of the API, and the default status filter of the API search. The tests used pandas 3.0, and the environment of the author has pandas 2.3.
+
+## AI-048
+
+- **Date:** 2026-12-21
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** On the request of the author, Claude read the outputs of `local-data-processing.ipynb` (sections 0 to 9) and the data files in `data/processed/part1/`, and updated the records. Claude filled `docs/part1/scotus-trans-cases.csv` from the notes of the author: 33 candidate cases, 7 included. Claude added to each row the case details (docket number, dates, citation, ConvoKit case ID, CourtListener cluster ID, the side of the trans party) from the candidate tables, the three transcripts that the author gave, and public web pages. Claude put the three transcripts in `data/raw/scotus-transcripts/` (not in the repository) and changed cell 10.1 of the notebook: the three files are in `TRANSCRIPTS`, the count stops before the word index of the transcript, each advocate has a side code, and each justice has the ConvoKit speaker ID. Claude changed the protocol to version 1.2 (the ConvoKit corpus ends with the 2019 term, not 2023), the data dictionary, the folder index, the research guide, the tracker, the kanban board and the prospectus.
+- **Human role:** The author ran the notebook, decided which cases are included and gave the reason for each decision, and supplied the three transcripts.
+- **Output:** The files above (not committed). Check: Claude ran the new cell 10.1 on the three transcripts in a test folder: 55, 16 and 51 turns with an in-scope label. The author must run the cell in the notebook.
+- **Status:** For review by the author. The author must check the columns `side_for_trans_party` and `citation`, the case names of the four candidates from oral argument, and the two decision dates of 2026. The cluster IDs of the three cases after 2023 are not yet known. An earlier copy of the research guide (AI-047) showed the step list of 20 Dec 2026; this copy shows the current list.
+
+## AI-049
+
+- **Date:** 2026-12-21
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** The author gave the transcript of 303 Creative LLC v. Elenis (No. 21-476, argued 5 Dec 2022). Claude put the file in `data/raw/scotus-transcripts/` (not in the repository), added it to `TRANSCRIPTS` in cell 10.1 of `local-data-processing.ipynb` with the side of each advocate, and updated the case list, the research guide, the tracker and the kanban board.
+- **Human role:** The author supplied the transcript.
+- **Output:** The files above (not committed). Check: a test run of cell 10.1 found 6 turns with a label of the label map in this transcript, and 0 uses of an in-scope label.
+- **Status:** For review by the author. The author must run cell 10.1.
+
+## AI-050
+
+- **Date:** 2026-12-21
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** The author gave a list of 414 bills from the Trans Legislation Tracker (bills that passed or were vetoed, 2022 to 2026) and 278 bill texts as PDF files. Claude put the files in `data/raw/tlt/` (not in the repository) and made `tlt-bills.csv` in the column layout of notebook section 11 (state, year, bill number, title, category, status, source address, collection date, notes, and the outcome columns). Claude did not change a value of the list. Claude ran the count function on the titles and on the bill texts in a test folder, and updated the data dictionary, the research guide, the tracker and the kanban board.
+- **Human role:** The author collected the list and the bill texts.
+- **Output:** `data/raw/tlt/tlt-bills.csv` and the record files above (not committed). Test counts: 49 of 414 titles have a label of the label map (44 an in-scope label); 176 of the 278 bill texts have a label (165 an in-scope label).
+- **Status:** For review by the author. The protocol counts bill titles only: the author decides whether the bill texts are counted. The author must run cell 11.1. The list has no bills before 2022 and no bills that failed. 86 bill texts that the list names were not supplied.
+
+## AI-051
+
+- **Date:** 2026-12-21
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** The author decided to count the bill texts beside the bill titles. Claude wrote cell 11.2 of `local-data-processing.ipynb` (count of the full text of each bill with a PDF file; output `tlt_text_hits.csv` and `tlt_text_label_counts.csv`), added the series `state_bill_texts` to the master table (section 14) and to the lead-lag and law-direction cells of `analysis.ipynb`, and changed the protocol to version 1.3 (with a change-log row), the data dictionary, the folder index, the research guide, the tracker and the kanban board.
+- **Human role:** The author made the decision on a choice of three options that Claude gave.
+- **Output:** The files above (not committed). Check: a test run of cell 11.2 on the 278 PDF files found 277 usable texts (1 file is a scan with no text), 175 with a label and 164 with an in-scope label. The run took about 3 minutes.
+- **Status:** For review by the author. The author must run cells 11.1 and 11.2. 136 of the 414 bills have no text file here, thus the text series covers 277 bills.
