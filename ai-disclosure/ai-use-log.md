@@ -420,3 +420,12 @@ Newest entry at the bottom. See [README.md](README.md) for the rules and the fie
 - **Human role:** The author asked for the datasets and decided the queries, the sources and the dataset names.
 - **Output:** Three datasets in TDM Studio; `docs/part1/datasets.md` (not committed).
 - **Status:** For review by the author. Claude did not read or export document text. The `congress-labels` results showed only Congressional hearings. The `PUBID()` title list was tested with one title only.
+
+## AI-047
+
+- **Date:** 2026-12-21
+- **Tool:** Claude (Claude Fable 5.2), Anthropic.
+- **Task:** On the instruction of the author, Claude changed the court source of Part 1. COLD Cases (the Harvard Library Innovation Lab export of CourtListener data on Hugging Face) is the first source: a new script, `scripts/part1/cold_cases.py`, counts the label-map patterns and the markers in the full text of each opinion, one data file at a time, with checkpoints. The CourtListener API is the second source: `scripts/part1/cl_api.py` collects only the opinions filed after the last full month of COLD Cases (with a 12-month overlap), and an API row is kept only if COLD Cases does not have the decision. Claude changed the three notebooks (sections 2, 4, 5, 6, 12, 13, 15 and 18 of `local-data-processing.ipynb`), `requirements.txt` (adds `pyarrow` and `huggingface_hub`), the protocol (version 1.1, with a change-log row), the data dictionary, the folder index and the research guide. Claude used the notebooks of the author in a different folder as the example for the COLD Cases access pattern.
+- **Human role:** The author decided the change of source and gave the example.
+- **Output:** The files above (not committed). Checks: `test_part1_lib.py` passes (20 of 20). The new code ran on synthetic data files and a simulated API: the fast filter and a full count of each text gave the same 1,064 opinions with a label.
+- **Status:** For review by the author. Claude did not run the code on a real COLD Cases file or make a request to the real API. Not verified: the real column layout of COLD Cases (for example the author identifier), the run time, the `filed_after` date filter of the API, and the default status filter of the API search. The tests used pandas 3.0, and the environment of the author has pandas 2.3.

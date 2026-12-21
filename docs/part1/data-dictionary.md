@@ -19,11 +19,19 @@ Complete at step P3-07. All files are in data/processed/part1/ (git-ignored) unl
 
 | File | Made by | Holds |
 | --- | --- | --- |
-| data/raw/courtlistener/api-cache/ | cl_api.py | One JSON file for each API response (not changed), a request log and one state file for each query |
-| cl_hits.csv | section 6 (cl_api.build_hits) | One row for each opinion that matched 1 or more queries: opinion_id, cluster_id, case_name, date_filed, year, court_id, court_short_name, court_group, precedential_status, op_type, op_group, author_id, judge, citation, cite_count, scdb_id, url, then L_ (label), M_ (marker) and X_ (other) columns with 1 or 0 |
-| cl_contexts.csv | section 6 | The text extract of the search result for each opinion and label (public-domain text), with the URL |
-| cl_totals.csv | section 6.3 | Published opinions by year and court set (scotus, federal_appeals, all_courts) |
-| cl_search_check.csv | section 15.3 | Sample opinions: search result against the label-map pattern on the full text, for each in-scope label |
+| data/raw/courtlistener/api-cache/ | cl_api.py | One JSON file for each API response (not changed), a request log and one state file for each query (a state file with `@date` in its name is a harvest with a filed-after date) |
+| data/processed/part1/checkpoints/cold/ | cold_cases.py | For each COLD Cases parquet file: hits, contexts, totals, months, recent IDs and a .done log. cold_revision.json has the dataset revision and the file list |
+| data/raw/courtlistener/cold-texts/ | cold_cases.py | One JSON file for each decision whose opinion texts are kept (Supreme Court decisions with a label; decisions of the case list) |
+| cold_hits.csv, cold_contexts.csv | section 5.2 (cold_cases.combine) | COLD Cases: one row for each opinion with a label (full-text count); 200 characters on each side of the first use of each label |
+| cold_totals.csv, cold_months.csv | section 5.2 | COLD Cases: decisions and opinions by year, court group and status; decisions by month |
+| cold_recent_ids.csv | section 5.2 | Cluster IDs of the COLD Cases decisions filed from 2022 (to remove API results that COLD Cases has) |
+| api_hits.csv, api_contexts.csv | section 6.1 (cl_api.build_hits) | API: one row for each opinion that matched 1 or more queries; the text extract of the search result |
+| cl_sources.json | section 5.2 | COLD Cases revision, last full month of COLD Cases, start date of the API harvest |
+| cl_hits.csv | section 6.1 (cold_cases.merge_sources) | COLD Cases rows, plus the API rows for decisions that COLD Cases does not have. Columns: opinion_id, cluster_id, case_name, date_filed, year, court_id (API rows only), court_short_name, court_group, precedential_status, op_type, op_group, author_id, judge, citation, cite_count, scdb_id, url, source (cold or api), then L_ (label), M_ (marker) and X_ (other) columns. COLD rows: numbers of uses. API rows: 1 or 0 |
+| cl_contexts.csv | section 6.1 | The context of each label for each opinion (public-domain text), with the URL and the source |
+| cl_totals.csv | section 6.3 | Published decisions by year and court set (scotus, federal_appeals, all_courts), with the source |
+| cl_source_check.csv | section 6.4 | For each label: decisions found by the two sources, by the API only and by COLD Cases only, in the period that the two sources cover |
+| cl_search_check.csv | section 15.3 | Sample API opinions: search result against the label-map pattern on the full text, for each in-scope label |
 | cl_label_counts.csv | section 6 | Long counts for the courts by year, court group, opinion group and status |
 | scotus_oral_hits.csv, scotus_oral_totals.csv | sections 8, 10 | Utterances with hits; totals by year and speaker type |
 | tlt_label_counts.csv | section 11 | State bill titles: counts by state, year, status |

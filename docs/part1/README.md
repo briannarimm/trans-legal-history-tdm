@@ -4,17 +4,17 @@ Status on 20 Dec 2026: phase 0 is complete up to step P0-07. The next step is P0
 
 | File | Purpose | Step | Status |
 | --- | --- | --- | --- |
-| protocol.md | Questions, hypotheses, measures, decision rules, change log | P0-02 | Final 1.0 |
+| protocol.md | Questions, hypotheses, measures, decision rules, change log | P0-02 | Final 1.1 (21 Dec 2026) |
 | label-map.csv | Label patterns | P0-06 | Frozen 1.0 |
 | marker-dictionary.csv | Marker patterns | P0-07 | Final 1.0 |
-| courtlistener-queries.csv | One CourtListener search query for each label and marker | P1-06 | 1.0 |
+| courtlistener-queries.csv | One CourtListener search query for each label and marker (for the opinions that COLD Cases does not have) | P1-06 | 1.0 |
 | corpus-register.csv | One row for each downloaded file or dataset, with checksum | P0-04, P1-03 | Skeleton |
 | run-log.csv | One row for each run that makes an output | P0-05 | Skeleton |
 | datasets.md | ProQuest datasets: query, date, document count | P2-01 to P2-03 | Skeleton |
 | search-log.csv | Each literature search (database, query, date, result count) | P7-01 | Skeleton |
 | proquest-totals.csv | Total documents by source group and year (rate check) | P2-07 | Skeleton |
 | notebook-tags.md | XML tags found in each ProQuest dataset | P2-04 | Skeleton |
-| courtlistener-api-fields.md | Fields of the CourtListener API responses | P1-04 | Skeleton (the notebook fills it) |
+| courtlistener-api-fields.md | Fields of the COLD Cases rows and of the CourtListener API responses | P1-04 | The notebook fills it (cell 4.3) |
 | scotus-trans-cases.csv | Supreme Court cases on the subject | P1-10 | 3 seed rows |
 | first-use.csv | First confirmed use of each label in each corpus | P3-04, P6-02 | Skeleton |
 | recall-notes.md | Recall checks and missed variants | P4-03 | Skeleton |

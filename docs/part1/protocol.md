@@ -1,6 +1,6 @@
 # Part 1 protocol: law of the label (data mining)
 
-Version: 1.0 FINAL (20 Dec 2026). Frozen at tracker step P0-02, before the collection of new data. Each later change gets a new version number and a row in the change log at the end, with the date and the reason.
+Version: 1.1 FINAL (21 Dec 2026; version 1.0 of 20 Dec 2026 was frozen at tracker step P0-02, before the collection of new data). Each later change gets a new version number and a row in the change log at the end, with the date and the reason.
 
 ## 1. Research questions
 
@@ -39,24 +39,37 @@ Fixed end date for all corpora: 31 Dec 2026. Counts for the year 2026 that are m
 | Core press; queer press | press-legal-v2 (ProQuest, rebuild of legal-core-voices) | TDM Studio |
 | Congress; agencies (Federal Register, CFR) | congress-labels (ProQuest Congressional) | TDM Studio |
 | Feminist and queer periodicals; scholarly journals | womens-studies-labels (ProQuest One Women's Studies) | TDM Studio |
-| Federal and state courts; Supreme Court opinions | CourtListener, directly through its REST API (version 4): search index and opinion texts. CourtListener bulk files for judges and courts | Local |
+| Federal and state courts; Supreme Court opinions | COLD Cases (Harvard Library Innovation Lab export of the CourtListener opinions; full text to about early 2024). CourtListener REST API (version 4) for the opinions that COLD Cases does not have. CourtListener bulk files for judges and courts | Local |
 | Supreme Court oral argument | ConvoKit supreme-corpus (1955 to 2023), Court website transcripts after 2023 | Local |
 | State bills | Trans Legislation Tracker bill list (titles only) | Local |
 
 Main court set: published opinions (precedential_status = Published). All opinions: robustness check only.
 
-### 4.1 Court opinions through the CourtListener API
+### 4.1 Court opinions: COLD Cases first, then the CourtListener API
 
-The API has request limits for each account. A download of the full text of all opinions is not possible inside those limits. Thus:
+Two sources give the court opinions. Each row of the court files has a `source` column (`cold` or `api`).
 
-1. Counts come from the CourtListener search index: one query for each label and each marker (docs/part1/courtlistener-queries.csv, version 1.0). Each query has a query ID. A changed query gets a new ID.
-2. The unit is the opinion (majority, concurrence, dissent) that matches the query. An opinion counts once for each label. Total uses in an opinion are not available.
+A. COLD Cases (dataset harvard-lil/cold-cases on Hugging Face). It has the full text of the CourtListener opinions to about early 2024 and no request limit.
+
+1. All files of one dataset revision are scanned. The revision (commit hash) is in the corpus register and in cl_sources.json.
+2. Counts use the label-map patterns and the marker dictionary on the full text, the same as for the other full-text corpora. Total uses and the word window of each marker are available.
+3. The unit is the opinion (majority, concurrence, dissent, or a combined text). A decision is one CourtListener cluster.
+4. The last full month of COLD Cases is found from the data: the last month with 50% or more of the median number of decisions of the 24 months before it.
+5. The parquet files are not kept. The checkpoint files (counts, short contexts, totals) are kept. The texts of Supreme Court decisions with a label are kept (public domain).
+
+B. CourtListener API, only for what COLD Cases does not have: decisions filed from 12 months before the last full month of COLD Cases (CourtListener adds opinions with a delay), single decisions that are not in COLD Cases, and the totals for the last years. The API has request limits for each account, thus a download of the full text of these opinions is not possible. Thus, for these opinions:
+
+1. Counts come from the CourtListener search index: one query for each label and each marker (docs/part1/courtlistener-queries.csv, version 1.0), with a filed-after date. Each query has a query ID. A changed query gets a new ID.
+2. An opinion counts once for each label. Total uses in an opinion are not available. The analysis of the courts uses documents with a use, which is the same unit in the two sources.
 3. The queries use exact phrases in quotation marks. The search index decides what a word is. This can differ from the label-map patterns in small ways (hyphens, punctuation). The query for "gender identity" also finds opinions that have only "gender identity disorder".
-4. Markers in court opinions use the same-opinion rule: the marker phrase and 1 or more in-scope labels occur in the same opinion. The word window of the marker dictionary applies only where the full text is available (ProQuest, oral argument, bill titles). The marker quoted_label is not measured in court opinions.
-5. Search check (P4-01): the full text of a random sample of hit opinions is fetched, and the label-map patterns are run on it. The agreement between the search result and the patterns is reported for each in-scope label.
-6. Full text is fetched only for the search check, first-use confirmation and the Supreme Court case list.
-7. Each API response is saved without change in data/raw/courtlistener/api-cache/. The date of each response is the access date. The API token is never put in the repo.
-8. Totals for the rate check: the number of published opinions by year for three court sets (Supreme Court, federal courts of appeals, all courts), from the same search index.
+4. Markers use the same-opinion rule: the marker phrase and 1 or more in-scope labels occur in the same opinion. The marker quoted_label is not measured in these opinions.
+5. An API result stays only if COLD Cases does not have the decision. If COLD Cases has the decision, the full-text count of COLD Cases is the result.
+6. Search check (P4-01): the full text of a random sample of API hit opinions is fetched, and the label-map patterns are run on it. The agreement between the search result and the patterns is reported for each in-scope label.
+7. Source check (P4-01): for the period that the two sources cover, the decisions that each source finds are compared for each label (cl_source_check.csv). Each court result that includes the years after COLD Cases is also reported with the COLD Cases rows only.
+8. Full text from the API is fetched only for the search check, first-use confirmation and Supreme Court decisions that are not in COLD Cases.
+9. Each API response is saved without change in data/raw/courtlistener/api-cache/. The date of each response is the access date. The API token is never put in the repo.
+
+Totals for the rate check: the number of published decisions by year for three court sets (Supreme Court, federal courts of appeals, all courts). Years before the API start date come from COLD Cases. Later years come from the search index.
 
 ## 5. Measures
 
@@ -75,8 +88,8 @@ The API has request limits for each account. A download of the full text of all 
 - Precision (P4-06): 0.90 or more: use. 0.75 to 0.89: use, and report the precision next to each result. Under 0.75: change the pattern or drop the label. Wilson 95% intervals.
 - Samples: 100 hits for transvestite, transsexual, transgender and gender identity; 50 for the other labels and for each marker; all hits if there are fewer. Seed 20261216.
 - Speaker split in hearings (P2-05): go if the pattern finds the speaker for 90% or more of turns in a sample of 20 hearings.
-- Search check (P4-01): 40 or more hit opinions, seed 20261216. If the search result and the pattern agree for fewer than 90% of the sample opinions for a label, report this next to each court result for that label and review the query.
-- Judge party (P5-03): the author ID of the opinion is joined to the CourtListener judge files; a last-name match is used only if there is no author ID. Use a court group and decade only if 70% or more of hit opinions have a known appointing party. A match with judges of different parties is "ambiguous" and is not used.
+- Search check (P4-01): 40 or more API hit opinions, seed 20261216. If the search result and the pattern agree for fewer than 90% of the sample opinions for a label, report this next to each court result for that label and review the query.
+- Judge party (P5-03): the author ID of the opinion is joined to the CourtListener judge files; a last-name match on the author name is used only if there is no author ID (COLD Cases rows often have the name only). Use a court group and decade only if 70% or more of hit opinions have a known appointing party. A match with judges of different parties is "ambiguous" and is not used.
 - Law-direction code (P5-04 to P5-07): repeat-code 20% after 2 weeks or more; kappa 0.80 or more, otherwise revise the rule and code again.
 - Robustness: rate for each 1,000 documents; each corpus left out; crossover at 2 and 5 years; labels with precision under 0.90 left out; published opinions against all opinions.
 
@@ -93,3 +106,4 @@ The API has request limits for each account. A download of the full text of all 
 | --- | --- | --- | --- |
 | 2026-12-16 | 1.0 draft | First draft. H6 is the lead hypothesis. | Choice of 16 Dec 2026 (P0-01). |
 | 2026-12-20 | 1.0 final | Protocol final. Label map frozen and marker dictionary final (both 1.0, no pattern changed). Court opinions come directly from the CourtListener API, not from a copy on another site: section 4.1 added (search-index counts, same-opinion rule for markers, search check, author-ID join for judge party). Note on the partial year 2026. | Author's decisions of 20 Dec 2026, before the collection of new data. The API request limits make a full-text download not possible. |
+| 2026-12-21 | 1.1 final | Court opinions: COLD Cases is the first source (full-text count with the label-map patterns, to its last full month). The CourtListener API is the second source, only for decisions that COLD Cases does not have. Section 4.1 changed; source check added; totals from COLD Cases for the years that it covers. No pattern, label or query was changed. | Author's decision of 21 Dec 2026. On 20 Dec the API limits (125 requests each day) stopped the collection after 3 of 39 queries. COLD Cases has no request limit and permits a full-text count. No court count was used in an analysis before this change. |

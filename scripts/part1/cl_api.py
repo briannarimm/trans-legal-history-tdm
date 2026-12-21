@@ -1,15 +1,23 @@
-"""cl_api: court opinions directly through the CourtListener REST API (v4). Steps P1-01 to P1-07.
+"""cl_api: court opinions that COLD Cases does not have, through the CourtListener REST API (v4).
+Steps P1-01 to P1-07.
 
-Why this design. The API has request limits for each account (free account on 20 Dec 2026:
-5 each minute, 50 each hour, 125 each day; a membership gives more). A full-text download of
-every opinion is not possible inside those limits. Thus the court counts come from the
-CourtListener search index:
+Division of work (protocol 4.1, version 1.1):
+
+- COLD Cases (cold_cases.py) gives the full text of the opinions to about early 2024, with no
+  request limit. Those opinions are counted with the label-map patterns.
+- This file gets the remainder from the CourtListener API: opinions filed after the last COLD
+  date (search queries with a filed_after date), single decisions that COLD does not have,
+  and the totals for the years after COLD.
+
+The API has request limits for each account (free account on 20 Dec 2026: 5 each minute,
+50 each hour, 125 each day; a membership gives more). A full-text download of every new
+opinion is not possible inside those limits. Thus the API part uses the search index:
 
 - one search query for each label and each marker (docs/part1/courtlistener-queries.csv);
 - each result page gives the opinions that match, with date, court, status, opinion type,
   author ID and a snippet;
 - a document counts once for each label (the count unit of the protocol);
-- full text is fetched only for small samples (validation, the Supreme Court case list).
+- full text is fetched only for small samples (the search check, the Supreme Court case list).
 
 Every response is saved in data/raw/courtlistener/api-cache/ and is never fetched two times.
 A run stops when the hour or day limit is reached and continues on the next run.
@@ -122,11 +130,12 @@ class Client:
         return body
 
     # ---- search
-    def search_pages(self, qid: str, q: str, extra=None, max_pages=None):
-        """Yield each result page of one query. Follows `next` until the end. Safe to run again."""
+    def search_pages(self, qid: str, q: str, extra=None, max_pages=None, tag: str = ""):
+        """Yield each result page of one query. Follows `next` until the end. Safe to run again.
+        tag names a second harvest of the same query with other filters (for example "@2023-03-01")."""
         params = {"q": q, "type": "o", "order_by": "dateFiled asc", "highlight": "on"}
         params.update(extra or {})
-        state_f = self.cache / f"_state_{qid}.json"
+        state_f = self.cache / f"_state_{qid}{tag}.json"
         state = json.loads(state_f.read_text()) if state_f.exists() else {"urls": [], "done": False, "q": q}
         if state.get("q") != q:
             raise SystemExit(f"Query {qid} changed after the harvest started. Use a new query ID or delete {state_f}.")
@@ -174,16 +183,25 @@ def load_queries(path) -> list[dict]:
     return [r for r in rows if r["query"].strip()]
 
 
-def harvest(client: Client, queries: list[dict], only=None, status_published_only=False, verbose=True) -> dict:
-    """Run the queries in order until all are complete or the budget stops the run."""
+def tag_of(filed_after: str = "") -> str:
+    return f"@{filed_after}" if filed_after else ""
+
+
+def harvest(client: Client, queries: list[dict], only=None, status_published_only=False, verbose=True,
+            filed_after: str = "") -> dict:
+    """Run the queries in order until all are complete or the budget stops the run.
+    filed_after (YYYY-MM-DD) limits the harvest to the opinions that COLD Cases does not have."""
     extra = {"stat_Published": "on"} if status_published_only else {}
+    if filed_after:
+        extra["filed_after"] = filed_after
+    tag = tag_of(filed_after)
     summary = {}
     try:
         for r in queries:
             if only and r["item"] not in only:
                 continue
             pages = hits = 0
-            for body in client.search_pages(r["qid"], r["query"], extra):
+            for body in client.search_pages(r["qid"], r["query"], extra, tag=tag):
                 pages += 1
                 hits += len(body.get("results", []))
             summary[r["qid"]] = {"pages": pages, "hits": hits, "done": True}
@@ -195,10 +213,10 @@ def harvest(client: Client, queries: list[dict], only=None, status_published_onl
     return summary
 
 
-def status(client: Client, queries: list[dict]) -> list[dict]:
+def status(client: Client, queries: list[dict], filed_after: str = "") -> list[dict]:
     out = []
     for r in queries:
-        f = client.cache / f"_state_{r['qid']}.json"
+        f = client.cache / f"_state_{r['qid']}{tag_of(filed_after)}.json"
         s = json.loads(f.read_text()) if f.exists() else {}
         out.append({"qid": r["qid"], "kind": r["kind"], "pages": len(s.get("urls", [])),
                     "count": s.get("count"), "done": bool(s.get("done"))})
@@ -216,15 +234,16 @@ def load_courts(courts_csv) -> dict:
     return out
 
 
-def build_hits(client: Client, queries: list[dict], court_group: dict):
-    """From the saved pages: one row for each opinion that matched 1 or more queries. Returns (rows, columns)."""
+def build_hits(client: Client, queries: list[dict], court_group: dict, filed_after: str = ""):
+    """From the saved pages: one row for each opinion that matched 1 or more queries. Returns (rows, columns).
+    filed_after selects the harvest with that date filter ("" = the harvest of all years)."""
     ops = {}
     cols = []
     for r in queries:
         col = {"label": "L_", "marker": "M_", "other": "X_"}[r["kind"]] + r["item"]
         if col not in cols:
             cols.append(col)
-        f = client.cache / f"_state_{r['qid']}.json"
+        f = client.cache / f"_state_{r['qid']}{tag_of(filed_after)}.json"
         if not f.exists():
             continue
         for u in json.loads(f.read_text())["urls"]:
@@ -255,13 +274,14 @@ def build_hits(client: Client, queries: list[dict], court_group: dict):
     return rows, cols
 
 
-def write_hits(rows, cols, processed: Path):
+def write_hits(rows, cols, processed: Path, prefix: str = "api"):
+    """Write <prefix>_hits.csv and <prefix>_contexts.csv. cold_cases.merge_sources() makes cl_hits.csv."""
     meta = [k for k in rows[0] if k != "_snip" and k not in cols] if rows else []
-    with open(processed / "cl_hits.csv", "w", encoding="utf-8", newline="") as f:
+    with open(processed / f"{prefix}_hits.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=meta + cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    with open(processed / "cl_contexts.csv", "w", encoding="utf-8", newline="") as f:
+    with open(processed / f"{prefix}_contexts.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["opinion_id", "cluster_id", "year", "court_group", "label_id", "context", "url"])
         for d in rows:
@@ -288,7 +308,7 @@ def totals(client: Client, years, sets=None, published_only=True) -> list[dict]:
                     extra["court"] = courts
                 if published_only:
                     extra["stat_Published"] = "on"
-                out.append({"year": y, "court_set": name, "total_docs": client.count("*", extra)})
+                out.append({"year": y, "court_set": name, "total_docs": client.count("*", extra), "source": "api"})
     except BudgetStop as e:
         print("STOP:", e)
     return out
@@ -296,8 +316,12 @@ def totals(client: Client, years, sets=None, published_only=True) -> list[dict]:
 
 if __name__ == "__main__":
     paths = P.paths()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--filed-after", default="", help="YYYY-MM-DD: only opinions filed after this date (API_FROM of the notebook)")
+    a = ap.parse_args()
     cl = Client(paths["raw"] / "courtlistener" / "api-cache")
     qs = load_queries(paths["docs"] / "courtlistener-queries.csv")
-    harvest(cl, qs)
-    for s in status(cl, qs):
+    harvest(cl, qs, filed_after=a.filed_after)
+    for s in status(cl, qs, a.filed_after):
         print(s)
